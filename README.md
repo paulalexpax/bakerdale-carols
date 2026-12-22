@@ -29,6 +29,8 @@ To try the app on a computer, run `python3 -m http.server` here and open http://
 
 - The Android app accepts a new page only if it is signed with `update-key.pem`. `release.py` signs it when the file is in `android/key/`. Without it the website still updates, and song changes still reach the app, but changes to the page do not.
 - The page runs only its own scripts and can contact only its own song list.
+- `release.py` refuses a damaged or suspicious song list, and the app refuses one too, including any over 2 MB.
+- Do not give the site a custom domain without a new Android app first: installed apps do not follow the redirect.
 - `android/key/` is ignored by git. Never add either key to this repository.
 
 ## Build the Android app

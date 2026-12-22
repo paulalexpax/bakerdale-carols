@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TMSIejVpg8Na+SMVSX9eafyzB8kFYmcpnB6IyFG+dv8=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PiYOAWjPuIyqehTwNReo04J/J76OXeiMxNofE+lv78k=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-jSeX+o8+o5uUQuiRuEcAyFacZ30fmHX5mXCh73oaKwE=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-UJWansGd+SWffc9BN7yF6s21G7qjI93RNn2q4hoQAfU=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-YqNNrq8H+FjIKDxFGFp+32SXzhEdrxVQgeHT7B3Ddtg='; font-src data:; img-src 'self' data:; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1d3d35">
-<meta name="app-build" content="202612230431">
+<meta name="app-build" content="202612230438">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#1d3d35;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -117,6 +117,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .btn{min-height:48px;padding:2px 18px 0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:700}
 .btn.quiet{background:none;color:var(--accent);border:2px solid var(--line)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 48px}
+.und{color:var(--accent);font-weight:700;text-decoration:underline;min-height:44px}
 .say{min-height:24px;margin:0;font-size:14px;color:var(--soft)}
 </style>
 <header class="bar"><div class="wrap"><button type="button" class="back" aria-label="Back to all songs"></button><h2>Tonight's list</h2></div></header>
@@ -167,6 +168,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <div id="ask" hidden>
 <style>
 .ff{padding-block:20px 56px;display:grid;gap:18px}
+.fend{padding-top:0}
 .ff p{margin:0;max-width:52ch}
 .ff label{display:grid;gap:5px;font-size:15px;font-weight:700}
 .ff label span{font-weight:400;color:var(--soft);font-size:14px}
@@ -189,7 +191,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <label for="fxText">Correct it here<textarea id="fxText" maxlength="600"></textarea></label>
     <label for="fxName">Your name<input id="fxName" type="text" maxlength="60" autocomplete="name"></label>
   </form>
-  <div class="ff" style="padding-top:0">
+  <div class="ff fend">
     <a class="btn send" id="send" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a>
     <p class="say" id="askSay" role="status"></p>
     <button type="button" class="copy" id="askCopy">Copy the message instead</button>
@@ -208,7 +210,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
-  <p>Version 1.9<br>Song list of <span id="abV"></span></p>
+  <p>Version 1.9.1<br>Song list of <span id="abV"></span></p>
   <h3>Credits</h3>
   <p>App by Paul Alex, Bakerdale</p>
   <a href="https://github.com/paulalexpax/bakerdale-carols" target="_blank" rel="noopener">github.com/paulalexpax/bakerdale-carols</a>
@@ -2149,9 +2151,10 @@ const SONGS_URL='https://paulalexpax.github.io/bakerdale-carols/songs.txt';
 function readSongs(text){
  if(text.length>2e6)return null;const v=/^\s*#v (\d{10})\s*\n/.exec(text),out=[];if(!v||!/\n#end\s*$/.test(text))return null;
  for(const l of text.slice(v[0].length).replace(/\n#end\s*$/,'').split(/\r?\n/)){
-  if(l.startsWith('@@ ')){const[n,g,id,...t]=l.slice(3).split('|');if(!+n||!+id||!/^[A-Z]$/.test(g))return null;out.push({n:+n,L:g,id:+id,t:t.join('|'),x:[]})}
-  else if(out.length)out.at(-1).x.push(l)}
- if(out.length<50||new Set(out.map(s=>s.n)).size!==out.length||new Set(out.map(s=>s.id)).size!==out.length)return null;
+  if(l.length>400||/[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(l))return null;
+  if(l.startsWith('@@ ')){const h=/^@@ (\d{1,4})\|([A-Z])\|(\d{1,6})\|([^|\t]{1,200})$/.exec(l);if(!h||!+h[1]||!+h[3])return null;out.push({n:+h[1],L:h[2],id:+h[3],t:h[4],x:[]})}
+  else if(out.length){if(out.at(-1).x.push(l)>400)return null}else if(l.trim())return null}
+ if(out.length<50||out.length>1000||new Set(out.map(s=>s.n)).size!==out.length||new Set(out.map(s=>s.id)).size!==out.length)return null;
  for(const s of out){while(s.x.length&&!s.x.at(-1).trim())s.x.pop();
   s.keys=s.x.filter(l=>l.trim()&&!l.startsWith('%%')).map(l=>{const c=l.replace(/^>+ /,'').replace(/[⟦⟧]/g,'');return{c:c.split('\t').filter(p=>!/^\d+\.$/.test(p.trim()))[0]||c,m:mlNorm(c),r:fold(roman(c))}});
   s.keys.unshift({c:'',m:mlNorm(s.t),r:fold(roman(s.t))})}
@@ -2215,7 +2218,7 @@ $('addform').onsubmit=e=>{e.preventDefault();const t=$('nums').value,ns=(t.match
  $('say').textContent=!ns.length?'Type song numbers, such as 4, 12, 36.':`${ok.length} added.${bad.length?` No song numbered ${bad.join(', ')}.`:''}`};
 $('copy').onclick=async()=>{const t="Tonight's songs\n"+list.map(n=>`${no(n)}. ${by(n).t}`).join('\n')+`\n\nNumbers: ${list.map(no).join(', ')}`;
  $('say').textContent=await copyText(t)?'Copied. Paste it into your WhatsApp group.':'Could not copy. Numbers: '+list.map(no).join(', ');scrollTo(0,0)};
-let undo=null;$('clear').onclick=()=>{undo=list;list=[];save();$('say').innerHTML='List cleared. <button type="button" id="undo" style="color:var(--accent);font-weight:700;text-decoration:underline;min-height:44px">Undo</button>';$('undo').onclick=()=>{list=undo;save();$('say').textContent='List restored.'};scrollTo(0,0)};
+let undo=null;$('clear').onclick=()=>{undo=list;list=[];save();$('say').innerHTML='List cleared. <button type="button" id="undo" class="und">Undo</button>';$('undo').onclick=()=>{list=undo;save();$('say').textContent='List restored.'};scrollTo(0,0)};
 
 /* ---------- song ---------- */
 let cur=songs[0].id;
@@ -2316,10 +2319,18 @@ for(const b of document.querySelectorAll('.back')){b.innerHTML=I.back;b.onclick=
 
 /* ---------- new songs and corrections ---------- */
 let checked=0;
+/* reads a file but stops as soon as it is larger than expected, or takes over 30 seconds */
+async function download(url,max){
+ const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);
+ try{const res=await fetch(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:stop.signal});
+  if(!res.ok||!res.body||+res.headers.get('content-length')>max){stop.abort();return null}
+  const r=res.body.getReader(),parts=[];let size=0;
+  for(;;){const{done,value}=await r.read();if(done)break;size+=value.length;if(size>max){stop.abort();return null}parts.push(value)}
+  return new TextDecoder('utf-8',{fatal:true}).decode(await new Blob(parts).arrayBuffer())}
+ finally{clearTimeout(timer)}}
 async function refresh(){
  if(Date.now()-checked<6e5)return;checked=Date.now();
- try{const res=await fetch(SONGS_URL,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)return;
-  const t=await res.text(),b=readSongs(t);if(!b||b.v<=book.v)return;
+ try{const t=await download(SONGS_URL,2e6),b=t&&readSongs(t);if(!b||b.v<=book.v)return;
   try{localStorage.setItem('carol.songs',t)}catch(e){}
   if(view==='ask')return; /* never disturb someone typing; it loads next time */
   book=b;songs=b.songs;list=list.filter(by);drawLetters();const y=scrollY;drawList();
@@ -2336,4 +2347,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:304502203fe066ec91616f5e515399f46d41b94fd8f1068ad09a3dd197da2722129bc0f6022100e4341526281d9a25d403f6ed6ca277f176dd74a312bf92b836f05e58f3c6b3ac-->
+<!--sig:30440220258ccd6ba98a75dc04088092cd9c082d1232a5a213b596d25c808c5b24609d6a0220381a4ff8234340f17248a2e3e39454d52e54e8fe8002ad53e6100784c02bcb63-->

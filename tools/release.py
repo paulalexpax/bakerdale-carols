@@ -43,6 +43,11 @@ def stamp():
     """Build number of the page. The Android app takes a page only when this has gone up."""
     return now().strftime('%Y%m%d%H%M')
 
+def need(ok, why):
+    """Stops the release. Not an assert, because Python can be run with those switched off."""
+    if not ok:
+        raise ValueError(why)
+
 def key_file():
     here = os.path.dirname(os.path.abspath(__file__))
     return os.environ.get('CAROL_UPDATE_KEY') or os.path.join(here, '..', 'android', 'key', 'update-key.pem')
@@ -51,15 +56,19 @@ def finish(page):
     """New build number, a security policy that allows only this page's own scripts, and a signature for the Android app."""
     page = re.sub(r'<!--sig:[0-9a-f]+-->\s*$', '', page).rstrip() + '\n'
     page, k = re.subn(r'(<meta name="app-build" content=")\d*', lambda m: m.group(1) + stamp(), page)
-    assert k == 1
+    need(k == 1, 'app-build tag missing')
     runs = re.findall(r'<script>(.*?)</script>', page, re.S)
-    assert len(runs) + 1 == len(re.findall(r'<script\b', page)), 'unexpected script tag'
-    allow = ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() for x in runs)
-    policy = ("default-src 'none'; script-src %s; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; "
+    need(len(runs) + 1 == len(re.findall(r'<script\b', page, re.I)), 'unexpected script tag')
+    looks = re.findall(r'<style>(.*?)</style>', page, re.S)
+    need(len(looks) == len(re.findall(r'<style\b', page, re.I)), 'unexpected style tag')
+    need(not re.search(r'<[^<>]*\s(style|on[a-z]+)\s*=', re.sub(r'<script\b.*?</script>', '', page, flags=re.S)), 'inline style or handler: use a class or script')
+    def allow(parts):
+        return ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() for x in parts)
+    policy = ("default-src 'none'; script-src %s; style-src %s; font-src data:; img-src 'self' data:; "
               "connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; "
-              "base-uri 'none'; form-action 'none'" % allow)
+              "base-uri 'none'; form-action 'none'; object-src 'none'" % (allow(runs), allow(looks)))
     page, k = re.subn(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*', lambda m: m.group(1) + policy, page)
-    assert k == 1
+    need(k == 1, 'security policy tag missing')
     if not os.path.exists(key_file()):
         print('WARNING: update key not found. The website will work, but the Android app will not take this page.')
         return page
@@ -68,18 +77,24 @@ def finish(page):
 
 def tidy(text, version=None):
     text = text.strip()
+    need('<' not in text, 'songs.txt must not contain the < sign')
+    need(not re.search('[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]', text), 'songs.txt contains a hidden control character')
     old = re.match(r'#v (\d{10})\n', text)
     body = re.sub(r'\n#end$', '', text[old.end():] if old else text)
     songs = []
     for part in re.split(r'(?m)^@@ ', body)[1:]:
         head, _, words = part.partition('\n')
-        _, letter, sid, title = head.split('|', 3)
-        assert re.fullmatch('[A-Z]', letter) and words.strip(), head
+        m = re.fullmatch(r'\d{1,4}\|([A-Z])\|(\d{1,6})\|([^|\t]{1,200})', head)
+        need(m, 'bad song header: @@ ' + head)
+        letter, sid, title = m.groups()
+        lines = words.strip('\n').split('\n')
+        need(words.strip() and len(lines) <= 400 and max(map(len, lines)) <= 400, 'song empty or too long: ' + title)
         songs.append([letter, int(sid), title.strip(), words.strip('\n')])
     top = max(s[1] for s in songs)
     for s in songs:
         if not s[1]: top += 1; s[1] = top
-    assert len({s[1] for s in songs}) == len(songs), 'duplicate id'
+    need(len({s[1] for s in songs}) == len(songs), 'two songs have the same id')
+    need(50 <= len(songs) <= 1000, 'expected 50 to 1000 songs, found %d' % len(songs))
     songs.sort(key=lambda s: (s[0], sound(s[2], s[0]), s[1]))
     if not version:
         day = now().strftime('%Y%m%d')
@@ -89,7 +104,6 @@ def tidy(text, version=None):
 if __name__ == '__main__':
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     text = tidy(open('songs.txt', encoding='utf8').read())
-    assert '<' not in text, 'songs.txt must not contain the < sign'
     open('songs.txt', 'w', encoding='utf8').write(text)
     page = open('index.html', encoding='utf8').read()
     a = page.index('<script type="text/plain" id="data">\n') + len('<script type="text/plain" id="data">\n')
