@@ -127,7 +127,8 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 #song .bar .sz{font:700 18px/1 var(--display)}
 #song .bar .sz.big{font-size:25px}
 #song .bar .on{color:var(--lamp)}
-.lyr{flex:1;width:100%;padding-block:22px 40px;font-size:var(--fs,16px);line-height:1.62}
+#song{overflow-x:clip}
+.lyr{touch-action:pan-y;flex:1;width:100%;padding-block:22px 40px;font-size:var(--fs,16px);line-height:1.62}
 .shead{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
 .shead .num{flex:none;min-width:66px;height:72px;background:var(--board);color:var(--card);border-radius:3px;font-size:42px;line-height:78px;padding:0 10px;text-align:center}
 .shead h2{font:700 21px/1.4 var(--display);margin:4px 0 0;text-wrap:balance;overflow-wrap:anywhere;min-width:0}
@@ -2207,7 +2208,7 @@ function drawSong(){
  $('lyr').innerHTML=h;
  const q=seq(),i=q.indexOf(cur);$('prev').innerHTML=I.back+(i>0?no(q[i-1]):'');$('next').innerHTML=(i<q.length-1?no(q[i+1]):'')+I.next;
  $('prev').disabled=i<=0;$('next').disabled=i>=q.length-1;$('prev').setAttribute('aria-label','Previous song');$('next').setAttribute('aria-label','Next song');
- $('pos').textContent=q===list?`${i+1} of ${q.length} tonight`:'';drawPin();fs()}
+ $('pos').textContent=q===list?`${i+1} of ${q.length} tonight`:'Swipe to change song';drawPin();fs()}
 function drawPin(){const on=list.includes(cur);$('pin').innerHTML=on?I.tick:I.plus;$('pin').className=on?'on':'';$('pin').setAttribute('aria-pressed',on);$('pin').setAttribute('aria-label',"On tonight's list")}
 function fs(){$('lyr').style.setProperty('--fs',size+'px');$('smaller').disabled=size<=12;$('bigger').disabled=size>=40}
 $('smaller').onclick=()=>{size=Math.max(12,size-2);put('size',size);fs()};
@@ -2223,6 +2224,21 @@ $('song').addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches
  if(cur!==was&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('lyr').animate?.([{transform:`translateX(${d*48}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:180,easing:'ease-out'})});
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 addEventListener('keydown',e=>{if(view!=='song'||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')document.querySelector('#song .back').click()});
+
+/* swipe left for the next song, right for the previous one; up and down still scrolls */
+{const m=$('lyr'),calm=matchMedia('(prefers-reduced-motion:reduce)');let p=null;
+const place=(x,t)=>{m.style.transition=t&&!calm.matches?`transform ${t}ms ease-out,opacity ${t}ms`:'none';m.style.transform=x?`translateX(${x}px)`:'';m.style.opacity=x?Math.max(.35,1-Math.abs(x)/innerWidth):''};
+const has=d=>{const q=seq();return q[q.indexOf(cur)+d]!==undefined};
+m.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary){if(p)place(0,150);p=null;return}
+ if(e.clientX<24||e.clientX>innerWidth-24||!getSelection().isCollapsed)return; /* leave the phone's own edge gestures and text selection alone */
+ p={x:e.clientX,y:e.clientY,t:e.timeStamp,go:false,id:cur}});
+m.addEventListener('pointermove',e=>{if(!p||!e.isPrimary)return;const x=e.clientX-p.x,y=e.clientY-p.y;
+ if(!p.go){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)){p=null;return}if(Math.abs(x)<12||Math.abs(x)<Math.abs(y)*1.5)return;p.go=true}
+ place(has(x<0?1:-1)?x:x/4)});
+m.addEventListener('pointerup',e=>{if(!p||!e.isPrimary)return;const q=p,x=e.clientX-q.x,d=x<0?1:-1;p=null;if(!q.go)return;
+ const quick=Math.abs(x)>35&&e.timeStamp-q.t<250;
+ if(q.id===cur&&has(d)&&(quick||Math.abs(x)>innerWidth*.22)){step(d);place(d*innerWidth*.4);m.offsetWidth;place(0,180)}else place(0,150)});
+m.addEventListener('pointercancel',()=>{if(p&&p.go)place(0,150);p=null})}
 
 /* ---------- requests ---------- */
 const REVIEW_PHONE=''; /* e.g. '919876543210'. Empty lets the sender choose the chat. */
