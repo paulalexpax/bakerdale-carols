@@ -1,0 +1,1 @@
+<resources><color name="icon_back">#1d3d35</color><color name="board">#0a1212</color><style name="App" parent="@android:style/Theme.Material.NoActionBar"><item name="android:statusBarColor">@color/board</item><item name="android:windowBackground">@color/board</item></style></resources>

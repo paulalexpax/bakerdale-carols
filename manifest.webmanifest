@@ -1,6 +1,6 @@
 {
- "name": "Bakerdale carol songs",
- "short_name": "Carol songs",
+ "name": "Bakerdale Carol",
+ "short_name": "Bakerdale Carol",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",

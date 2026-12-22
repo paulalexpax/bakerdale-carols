@@ -1,7 +1,9 @@
-# Bakerdale carol songs
+# Bakerdale Carol
 
 Malayalam Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.
 
-- `songs.txt` is the song list. The web app and the Android app check it when they are online.
-- To release a change, raise the number in its first line (`#v` + year, month, day and a two-digit count). Keep `#end` as the last line.
-- Keep existing song numbers, since they match the printed book. New songs take the next free number.
+Open it: https://paulalexpax.github.io/bakerdale-carols/
+
+- `songs.txt` is the song list. The website and the Android app check it when they are online.
+- After any edit, run `python3 tools/release.py`. It sorts the songs A to Z by sound, renumbers them, and updates the website's own copy.
+- `android/` holds the Android app's source. The signing key is kept privately and must never be added here.
