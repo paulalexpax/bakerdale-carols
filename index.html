@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TMSIejVpg8Na+SMVSX9eafyzB8kFYmcpnB6IyFG+dv8=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1d3d35">
-<meta name="app-build" content="202612230423">
+<meta name="app-build" content="202612230431">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#1d3d35;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -206,7 +208,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
-  <p>Version 1.8<br>Song list of <span id="abV"></span></p>
+  <p>Version 1.9<br>Song list of <span id="abV"></span></p>
   <h3>Credits</h3>
   <p>App by Paul Alex, Bakerdale</p>
   <a href="https://github.com/paulalexpax/bakerdale-carols" target="_blank" rel="noopener">github.com/paulalexpax/bakerdale-carols</a>
@@ -2121,7 +2123,7 @@ Happy (4) ക്രിസ്മസ്
 #end
 </script>
 <script>
-const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I={menu:ic('<path d="M4 6h16M4 12h16M4 18h16"/>'),share:ic('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/>'),back:ic('<path d="M15 5l-7 7 7 7"/>'),next:ic('<path d="M9 5l7 7-7 7"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),tick:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:ic('<path d="M12 5v14M6 13l6 6 6-6"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),moon:ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>')};
 
@@ -2145,7 +2147,7 @@ const fold=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/zh/g,'l').replac
 const SONGS_URL='https://paulalexpax.github.io/bakerdale-carols/songs.txt';
 /* A song file starts "#v 2026122301" and finishes "#end", so a half-downloaded file is never used. */
 function readSongs(text){
- const v=/^\s*#v (\d{10})\s*\n/.exec(text),out=[];if(!v||!/\n#end\s*$/.test(text))return null;
+ if(text.length>2e6)return null;const v=/^\s*#v (\d{10})\s*\n/.exec(text),out=[];if(!v||!/\n#end\s*$/.test(text))return null;
  for(const l of text.slice(v[0].length).replace(/\n#end\s*$/,'').split(/\r?\n/)){
   if(l.startsWith('@@ ')){const[n,g,id,...t]=l.slice(3).split('|');if(!+n||!+id||!/^[A-Z]$/.test(g))return null;out.push({n:+n,L:g,id:+id,t:t.join('|'),x:[]})}
   else if(out.length)out.at(-1).x.push(l)}
@@ -2316,7 +2318,7 @@ for(const b of document.querySelectorAll('.back')){b.innerHTML=I.back;b.onclick=
 let checked=0;
 async function refresh(){
  if(Date.now()-checked<6e5)return;checked=Date.now();
- try{const res=await fetch(SONGS_URL,{cache:'no-cache'});if(!res.ok)return;
+ try{const res=await fetch(SONGS_URL,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)return;
   const t=await res.text(),b=readSongs(t);if(!b||b.v<=book.v)return;
   try{localStorage.setItem('carol.songs',t)}catch(e){}
   if(view==='ask')return; /* never disturb someone typing; it loads next time */
@@ -2331,6 +2333,7 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({q:$('q').value,nums:$('nums').value,ctx,rqTitle:$('rqTitle').value,rqMore:$('rqMore').value,rqName:$('rqName').value,fxName:$('fxName').value,fix:[$('fxLine').value,$('fxText').value],h:view==='ask'?(askKind==='fix'?'fix-'+cur:'request'):view==='song'?'song-'+cur:view==='tonight'||view==='about'?view:''}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
+<!--sig:304502203fe066ec91616f5e515399f46d41b94fd8f1068ad09a3dd197da2722129bc0f6022100e4341526281d9a25d403f6ed6ca277f176dd74a312bf92b836f05e58f3c6b3ac-->

@@ -20,7 +20,7 @@ import java.util.Collections;
  * A newer page is downloaded quietly and used the next time the app is opened or returned to.
  */
 public class MainActivity extends Activity {
-    /** Never contacted: every request to this address is answered from the phone. */
+    /** An address Android reserves for this use: page requests to it are answered from the phone. */
     private static final String HOME = "https://appassets.androidplatform.net/index.html";
     private static final String HOST = "https://appassets.androidplatform.net/";
     private static final String SITE = "https://paulalexpax.github.io/bakerdale-carols/index.html";
@@ -43,6 +43,8 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
+        web.getSettings().setAllowContentAccess(false);
+        web.getSettings().setGeolocationEnabled(false);
         web.getSettings().setTextZoom(100);
         web.setWebViewClient(new Client());
         setContentView(web);
@@ -55,7 +57,7 @@ public class MainActivity extends Activity {
         try { own = Page.readAll(getAssets().open("index.html")); } catch (Exception e) { /* always present */ }
         long ownBuild = Page.build(own);
         byte[] copy = Page.read(saved);
-        long copyBuild = Page.build(copy);
+        long copyBuild = Page.signedBuild(copy);
         fromSaved = copyBuild > ownBuild && copyBuild != prefs.getLong("bad", 0);
         page = fromSaved ? copy : own;
         shown = fromSaved ? copyBuild : ownBuild;
@@ -89,7 +91,7 @@ public class MainActivity extends Activity {
                 try {
                     String[] tag = { prefs.getString("tag", null) };
                     byte[] b = Page.fetch(SITE, tag);
-                    long build = Page.build(b);
+                    long build = Page.signedBuild(b);
                     if (build == 0) return;
                     SharedPreferences.Editor e = prefs.edit().putString("tag", tag[0]);
                     if (build > shown && build != prefs.getLong("bad", 0)) {
@@ -119,8 +121,9 @@ public class MainActivity extends Activity {
         @Override @SuppressWarnings("deprecation")
         public boolean shouldOverrideUrlLoading(WebView v, String url) {
             if (url.startsWith(HOST)) return false;
+            if (!url.startsWith("https://")) return true; /* web links only: never calls, files or other apps' private links */
             try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE));
             } catch (Exception e) {
                 Toast.makeText(MainActivity.this, "This phone could not open that link.", Toast.LENGTH_LONG).show();
             }
