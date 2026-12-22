@@ -35,8 +35,12 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 
 <div id="home">
 <style>
-.top{background:var(--board);color:var(--board-ink);padding-block:18px 4px}
-.brand{display:flex;align-items:center;gap:12px}
+.top{background:var(--board);color:var(--board-ink);padding-block:18px 12px;position:relative;z-index:5}
+#mnu{position:absolute;right:0;top:50px;min-width:236px;padding:6px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0006}
+#mnu>*{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 12px;border-radius:6px;font-size:16px;text-align:left;text-decoration:none;color:inherit}
+#mnu>:active{background:var(--bg)}
+#mnu svg{width:22px;height:22px;flex:none;color:var(--accent)}
+.brand{position:relative;display:flex;align-items:center;gap:12px}
 .brand svg{width:46px;height:46px;flex:none}
 h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .brand p{margin:2px 0 0;font-size:13px;line-height:1.4}
@@ -49,19 +53,19 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .boardhead button{min-height:44px;color:var(--lamp);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .tools{display:flex;flex-wrap:wrap;column-gap:20px;margin-top:4px}
 .tools :is(a,button){min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700;color:var(--lamp);text-decoration:none}
-.tools #share{margin-left:auto}
 .boardempty{margin:0;font-size:14px;max-width:48ch}
 </style>
 <header class="top"><div class="wrap">
   <div class="brand">
     <svg viewBox="0 0 100 100" aria-hidden="true"><g id="star"></g></svg>
     <div><h1>Bakerdale Carol</h1><p>St. Andrew's CSI Church<br>Bakerdale, Chalamattom</p></div>
-    <button class="theme" id="theme1" type="button"></button>
+    <button class="theme" id="mbtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mnu"></button>
+    <div id="mnu" hidden><button type="button" id="askSong"></button><a id="share" target="_blank" rel="noopener" href="https://wa.me/"></a><button type="button" id="theme1"></button><button type="button" id="mAbout"></button></div>
   </div>
   <div class="boardhead"><span>Tonight's board</span><button type="button" id="openTonight">Open list</button></div>
   <div class="boardrow" id="board"></div>
   <p class="boardempty" id="boardEmpty">Tap + beside a song to put its number up here for the evening.</p>
-  <div class="tools"><button type="button" id="askSong">+ Request a song</button><a id="getApp" href="bakerdale-carol.apk" hidden>Get the Android app</a><a id="share" target="_blank" rel="noopener" href="https://wa.me/">Share</a></div>
+  <div class="tools"><a id="getApp" href="bakerdale-carol.apk" hidden>Get the Android app</a></div>
 </div></header>
 
 <style>
@@ -201,6 +205,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
+  <p>Version 1.7<br>Song list of <span id="abV"></span></p>
   <h3>Credits</h3>
   <p>App by Paul Alex, Bakerdale</p>
   <a href="https://github.com/paulalexpax/bakerdale-carols" target="_blank" rel="noopener">github.com/paulalexpax/bakerdale-carols</a>
@@ -2117,7 +2122,7 @@ Happy (4) ക്രിസ്മസ്
 <script>
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const I={back:ic('<path d="M15 5l-7 7 7 7"/>'),next:ic('<path d="M9 5l7 7-7 7"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),tick:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:ic('<path d="M12 5v14M6 13l6 6 6-6"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),moon:ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>')};
+const I={menu:ic('<path d="M4 6h16M4 12h16M4 18h16"/>'),share:ic('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/>'),back:ic('<path d="M15 5l-7 7 7 7"/>'),next:ic('<path d="M9 5l7 7-7 7"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),tick:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:ic('<path d="M12 5v14M6 13l6 6 6-6"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),moon:ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>')};
 
 /* paper star lantern, two-tone facets */
 {let h='';const p=k=>{const r=k%2?20:48,a=Math.PI*k/5-Math.PI/2;return `${(50+r*Math.cos(a)).toFixed(1)},${(52+r*Math.sin(a)).toFixed(1)}`};
@@ -2161,8 +2166,8 @@ let size=Math.min(40,Math.max(12,+get('size',16)||16)),ctx='all',homeY=0,view=''
 const savedTheme=get('theme',null);if(savedTheme)document.documentElement.dataset.theme=savedTheme;
 
 function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
-function drawTheme(){for(const b of[$('theme1'),$('theme2')]){b.innerHTML=isDark()?I.sun:I.moon;b.setAttribute('aria-label',isDark()?'Use light screen':'Use dark screen')}}
-for(const b of[$('theme1'),$('theme2')])b.onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;put('theme',t);drawTheme()};
+function drawTheme(){const d=isDark(),t=d?'Light screen':'Dark screen';$('theme2').innerHTML=d?I.sun:I.moon;$('theme2').setAttribute('aria-label',t);$('theme1').innerHTML=(d?I.sun:I.moon)+t}
+for(const b of[$('theme1'),$('theme2')])b.onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;put('theme',t);drawTheme();closeMenu()};
 new MutationObserver(drawTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---------- home ---------- */
@@ -2176,8 +2181,8 @@ function find(q){
  return[...a,...b,...c]}
 function drawList(){
  const q=$('q').value,r=find(q);$('clearq').hidden=!q;$('letters').hidden=!!r;
- if(r)$('list').innerHTML=r.length?r.map(x=>row(...x)).join(''):`<p class="none">No song matches “${esc(q)}”. Try fewer letters, or the song number. If it isn't in the book, tap Request a song at the top.</p>`;
- else{let h='';for(const l of letters())h+=`<h2 class="lhead" id="at${l}">${l}</h2>`+songs.filter(s=>s.L===l).map(s=>row(s)).join('');const v=String(book.v);$('list').innerHTML=h+`<p class="ver">${songs.length} songs. List of ${+v.slice(6,8)}/${v.slice(4,6)}/${v.slice(0,4)}.</p><button type="button" class="abl" data-about="1">About and credits</button>`}
+ if(r)$('list').innerHTML=r.length?r.map(x=>row(...x)).join(''):`<p class="none">No song matches “${esc(q)}”. Try fewer letters, or the song number. If it isn't in the book, you can ask for it.<br><button type="button" class="abl" data-ask="1">Request a song</button></p>`;
+ else{let h='';for(const l of letters())h+=`<h2 class="lhead" id="at${l}">${l}</h2>`+songs.filter(s=>s.L===l).map(s=>row(s)).join('');const v=String(book.v);$('list').innerHTML=h+`<p class="ver">${songs.length} songs. List of ${+v.slice(6,8)}/${v.slice(4,6)}/${v.slice(0,4)}.</p>`}
  drawAdds()}
 function drawAdds(){
  for(const b of document.querySelectorAll('[data-add]')){const n=+b.dataset.add,on=list.includes(n);b.innerHTML=on?I.tick:I.plus;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`Song ${no(n)} on tonight's list`)}
@@ -2278,8 +2283,14 @@ $('askCopy').onclick=async()=>{const[e,m]=message();if(e){$('askSay').textConten
 const SITE='https://paulalexpax.github.io/bakerdale-carols/';
 $('share').href='https://wa.me/?text='+encodeURIComponent('Bakerdale Carol: Christmas songs of St. Andrew\'s CSI Church, Bakerdale\n'+SITE);
 $('getApp').hidden=!(location.href.startsWith(SITE)&&/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode:standalone)').matches);
-$('askSong').onclick=()=>go('request');
-document.addEventListener('click',e=>{if(e.target.closest('[data-fix]'))go('fix-'+cur);if(e.target.closest('[data-about]'))go('about')});
+$('mbtn').innerHTML=I.menu;$('askSong').innerHTML=I.plus+'Request a song';$('share').innerHTML=I.share+'Share the app';$('mAbout').innerHTML=I.info+'About';
+/* the open menu is a step in the history, so the phone's Back button closes it */
+function closeMenu(){if($('mnu').hidden)return;if(depth>0)history.back();else go('',true)}
+$('mbtn').onclick=()=>$('mnu').hidden?go('menu'):closeMenu();
+$('askSong').onclick=()=>go('request',true);$('mAbout').onclick=()=>go('about',true);$('share').addEventListener('click',()=>setTimeout(closeMenu,50));
+document.addEventListener('click',e=>{if(!$('mnu').hidden&&!e.target.closest('#mnu,#mbtn')){e.preventDefault();e.stopPropagation();closeMenu()}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-fix]'))go('fix-'+cur);if(e.target.closest('[data-ask]'))go('request')});
 
 /* ---------- moving between screens ---------- */
 let want=null,depth=0;
@@ -2289,9 +2300,10 @@ function show(h){
  shown=h;
  const m=/^song-(\d+)$/.exec(h),x=/^fix-(\d+)$/.exec(h),v=m&&by(+m[1])?'song':h==='tonight'||h==='about'?h:h==='request'||x&&by(+x[1])?'ask':'home';
  if(view==='home'&&v!=='home')homeY=scrollY;
+ $('mnu').hidden=h!=='menu';$('mbtn').setAttribute('aria-expanded',h==='menu');
  const was=view;view=v;for(const i of['home','tonight','song','ask','about'])$(i).hidden=i!==v;
  if(v==='song'){cur=+m[1];drawSong();scrollTo(0,0)}
- else if(v==='about'){$('abN').textContent=songs.length;scrollTo(0,0)}
+ else if(v==='about'){$('abN').textContent=songs.length;const w=String(book.v);$('abV').textContent=`${+w.slice(6,8)}/${w.slice(4,6)}/${w.slice(0,4)}`;scrollTo(0,0)}
  else if(v==='ask'){askKind=x?'fix':'song';if(x)cur=+x[1];drawAsk();scrollTo(0,0)}
  else if(v==='tonight'){if(was!=='tonight')$('say').textContent='';drawTonight();scrollTo(0,0)}
  else if(was!=='home')scrollTo(0,homeY)}
