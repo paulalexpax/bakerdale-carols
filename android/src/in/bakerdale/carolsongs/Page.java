@@ -23,6 +23,9 @@ final class Page {
     private static final String KEY = "3059301306072a8648ce3d020106082a8648ce3d0301070342000432edf2f52e9304c2e59f85e57012792a8f51a446275c4dc818296349c42600ffd24b9e441740d90015f508756c8e9c1e2b1170a321f1f929ce795fdedcc9430d";
     private static final String MARK = "<!--sig:";
 
+    /** What happened to the last download, for the phone's log. */
+    static volatile String last = "";
+
     private Page() {}
 
     /** Build number of a page whose signature is right, or 0. */
@@ -113,12 +116,17 @@ final class Page {
             c.setUseCaches(false);
             c.setInstanceFollowRedirects(false);
             if (tag[0] != null) c.setRequestProperty("If-None-Match", tag[0]);
-            if (c.getResponseCode() != 200) return null;
+            int code = c.getResponseCode();
+            last = code == 304 ? "no change" : "server answered " + code;
+            if (code != 200) return null;
             byte[] b = readAll(c.getInputStream());
-            if (signedBuild(b) == 0) return null;
+            long build = signedBuild(b);
+            last = build == 0 ? "REFUSED: damaged, or not signed by the publisher" : "genuine page, build " + build;
+            if (build == 0) return null;
             tag[0] = c.getHeaderField("ETag");
             return b;
         } catch (Exception e) {
+            last = "could not download: " + e.getClass().getSimpleName();
             return null;
         } finally {
             if (c != null) c.disconnect();

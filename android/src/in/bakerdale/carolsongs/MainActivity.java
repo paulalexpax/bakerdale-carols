@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -24,6 +25,8 @@ public class MainActivity extends Activity {
     private static final String HOME = "https://appassets.androidplatform.net/index.html";
     private static final String HOST = "https://appassets.androidplatform.net/";
     private static final String SITE = "https://paulalexpax.github.io/bakerdale-carols/index.html";
+
+    private static final String TAG = "BakerdaleCarol";
 
     private WebView web;
     private SharedPreferences prefs;
@@ -64,6 +67,7 @@ public class MainActivity extends Activity {
     }
 
     private void useBuiltIn(long bad) {
+        Log.w(TAG, "build " + bad + " did not show the songs; back to the built-in page");
         prefs.edit().putLong("bad", bad).putLong("ready", 0).apply();
         saved.delete();
         choosePage();
@@ -92,11 +96,13 @@ public class MainActivity extends Activity {
                     String[] tag = { prefs.getString("tag", null) };
                     byte[] b = Page.fetch(SITE, tag);
                     long build = Page.signedBuild(b);
+                    Log.i(TAG, "update check: " + Page.last + " (showing " + shown + ")");
                     if (build == 0) return;
                     SharedPreferences.Editor e = prefs.edit().putString("tag", tag[0]);
                     if (build > shown && build != prefs.getLong("bad", 0)) {
                         if (!Page.save(saved, b)) return;
                         e.putLong("ready", build);
+                        Log.i(TAG, "saved build " + build + " for next time");
                     }
                     e.apply();
                 } finally {
