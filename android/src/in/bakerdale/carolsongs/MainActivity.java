@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                 } catch (Exception e) {
-                    Toast.makeText(MainActivity.this, "Could not open WhatsApp. Use \"Copy the message instead\".", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, "This phone could not open that link.", Toast.LENGTH_LONG).show();
                 }
                 return true;
             }

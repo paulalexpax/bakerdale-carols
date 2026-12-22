@@ -83,6 +83,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .add svg{width:24px;height:24px}
 .none{padding:32px 0;color:var(--soft);max-width:46ch}
 #list{padding-bottom:48px}
+.abl{min-height:44px;font-size:14px;font-weight:700;color:var(--accent)}
 .ver{margin:20px 0 0;font-size:13px;color:var(--soft)}
 </style>
 <div class="find"><div class="wrap">
@@ -186,6 +187,23 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <p class="say" id="askSay" role="status"></p>
     <button type="button" class="copy" id="askCopy">Copy the message instead</button>
   </div>
+</main>
+</div>
+
+<div id="about" hidden>
+<style>
+.ab{padding-block:24px 56px;font-size:17px;line-height:1.6}
+.ab p{margin:0 0 14px;max-width:56ch}
+.ab h3{font:700 20px/1.3 var(--display);color:var(--accent);margin:26px 0 6px}
+.ab a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;text-underline-offset:4px;overflow-wrap:anywhere}
+</style>
+<header class="bar"><div class="wrap"><button type="button" class="back" aria-label="Back"></button><h2>About</h2></div></header>
+<main class="wrap ab">
+  <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
+  <p>It has <span id="abN"></span> songs and works without internet.</p>
+  <h3>Credits</h3>
+  <p>App by Paul Alex, Bakerdale</p>
+  <a href="https://github.com/paulalexpax/bakerdale-carols" target="_blank" rel="noopener">github.com/paulalexpax/bakerdale-carols</a>
 </main>
 </div>
 
@@ -2159,7 +2177,7 @@ function find(q){
 function drawList(){
  const q=$('q').value,r=find(q);$('clearq').hidden=!q;$('letters').hidden=!!r;
  if(r)$('list').innerHTML=r.length?r.map(x=>row(...x)).join(''):`<p class="none">No song matches “${esc(q)}”. Try fewer letters, or the song number. If it isn't in the book, tap Request a song at the top.</p>`;
- else{let h='';for(const l of letters())h+=`<h2 class="lhead" id="at${l}">${l}</h2>`+songs.filter(s=>s.L===l).map(s=>row(s)).join('');const v=String(book.v);$('list').innerHTML=h+`<p class="ver">${songs.length} songs. List of ${+v.slice(6,8)}/${v.slice(4,6)}/${v.slice(0,4)}.</p>`}
+ else{let h='';for(const l of letters())h+=`<h2 class="lhead" id="at${l}">${l}</h2>`+songs.filter(s=>s.L===l).map(s=>row(s)).join('');const v=String(book.v);$('list').innerHTML=h+`<p class="ver">${songs.length} songs. List of ${+v.slice(6,8)}/${v.slice(4,6)}/${v.slice(0,4)}.</p><button type="button" class="abl" data-about="1">About and credits</button>`}
  drawAdds()}
 function drawAdds(){
  for(const b of document.querySelectorAll('[data-add]')){const n=+b.dataset.add,on=list.includes(n);b.innerHTML=on?I.tick:I.plus;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`Song ${no(n)} on tonight's list`)}
@@ -2261,7 +2279,7 @@ const SITE='https://paulalexpax.github.io/bakerdale-carols/';
 $('share').href='https://wa.me/?text='+encodeURIComponent('Bakerdale Carol: Christmas songs of St. Andrew\'s CSI Church, Bakerdale\n'+SITE);
 $('getApp').hidden=!(location.href.startsWith(SITE)&&/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode:standalone)').matches);
 $('askSong').onclick=()=>go('request');
-document.addEventListener('click',e=>{if(e.target.closest('[data-fix]'))go('fix-'+cur)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-fix]'))go('fix-'+cur);if(e.target.closest('[data-about]'))go('about')});
 
 /* ---------- moving between screens ---------- */
 let want=null,depth=0;
@@ -2269,10 +2287,11 @@ function go(h,rep){want=h;const n=depth+(rep?0:1);try{if(rep)history.replaceStat
 let shown='';
 function show(h){
  shown=h;
- const m=/^song-(\d+)$/.exec(h),x=/^fix-(\d+)$/.exec(h),v=m&&by(+m[1])?'song':h==='tonight'?'tonight':h==='request'||x&&by(+x[1])?'ask':'home';
+ const m=/^song-(\d+)$/.exec(h),x=/^fix-(\d+)$/.exec(h),v=m&&by(+m[1])?'song':h==='tonight'||h==='about'?h:h==='request'||x&&by(+x[1])?'ask':'home';
  if(view==='home'&&v!=='home')homeY=scrollY;
- const was=view;view=v;for(const i of['home','tonight','song','ask'])$(i).hidden=i!==v;
+ const was=view;view=v;for(const i of['home','tonight','song','ask','about'])$(i).hidden=i!==v;
  if(v==='song'){cur=+m[1];drawSong();scrollTo(0,0)}
+ else if(v==='about'){$('abN').textContent=songs.length;scrollTo(0,0)}
  else if(v==='ask'){askKind=x?'fix':'song';if(x)cur=+x[1];drawAsk();scrollTo(0,0)}
  else if(v==='tonight'){if(was!=='tonight')$('say').textContent='';drawTonight();scrollTo(0,0)}
  else if(was!=='home')scrollTo(0,homeY)}
@@ -2296,7 +2315,7 @@ addEventListener('online',refresh);document.addEventListener('visibilitychange',
 let started=false;
 function start(d){if(started)return;started=true;$('q').value=d?.q||'';if(d?.nums)$('nums').value=d.nums;for(const i of['rqTitle','rqMore','rqName','fxName'])if(d?.[i])$(i).value=d[i];if(d?.ctx)ctx=d.ctx;drawTheme();drawList();show(location.hash.slice(1)||d?.h||'');if(d?.fix&&view==='ask'&&askKind==='fix'){$('fxLine').value=d.fix[0];$('fxText').value=d.fix[1];link()}refresh()}
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,nums:$('nums').value,ctx,rqTitle:$('rqTitle').value,rqMore:$('rqMore').value,rqName:$('rqName').value,fxName:$('fxName').value,fix:[$('fxLine').value,$('fxText').value],h:view==='ask'?(askKind==='fix'?'fix-'+cur:'request'):view==='song'?'song-'+cur:view==='tonight'?'tonight':''}));
+hot?.snapshot?.(()=>({q:$('q').value,nums:$('nums').value,ctx,rqTitle:$('rqTitle').value,rqMore:$('rqMore').value,rqName:$('rqName').value,fxName:$('fxName').value,fix:[$('fxLine').value,$('fxText').value],h:view==='ask'?(askKind==='fix'?'fix-'+cur:'request'):view==='song'?'song-'+cur:view==='tonight'||view==='about'?view:''}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
