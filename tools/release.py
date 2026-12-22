@@ -36,6 +36,13 @@ def sound(title, letter):
         i += 1
     return re.sub(r'([a-z])\1+', r'\1', re.sub(' +', ' ', o)).strip()
 
+def now():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5.5)))
+
+def stamp():
+    """Build number of the page. The Android app takes a page only when this has gone up."""
+    return now().strftime('%Y%m%d%H%M')
+
 def tidy(text, version=None):
     text = text.strip()
     old = re.match(r'#v (\d{10})\n', text)
@@ -52,7 +59,7 @@ def tidy(text, version=None):
     assert len({s[1] for s in songs}) == len(songs), 'duplicate id'
     songs.sort(key=lambda s: (s[0], sound(s[2], s[0]), s[1]))
     if not version:
-        day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5.5))).strftime('%Y%m%d')
+        day = now().strftime('%Y%m%d')
         version = str(max(int(day + '01'), int(old.group(1)) + 1 if old else 0))
     return '#v %s\n' % version + '\n\n'.join('@@ %d|%s|%d|%s\n%s' % (n, s[0], s[1], s[2], s[3]) for n, s in enumerate(songs, 1)) + '\n#end\n'
 
@@ -64,6 +71,8 @@ if __name__ == '__main__':
     page = open('index.html', encoding='utf8').read()
     a = page.index('<script type="text/plain" id="data">\n') + len('<script type="text/plain" id="data">\n')
     page = page[:a] + text + page[page.index('</script>', a):]
+    page, k = re.subn(r'(<meta name="app-build" content=")\d+', lambda m: m.group(1) + stamp(), page)
+    assert k == 1
     open('index.html', 'w', encoding='utf8').write(page)
     sw = open('sw.js').read()
     open('sw.js', 'w').write(re.sub(r"carol-[0-9a-f]{10}", 'carol-' + hashlib.sha1(page.encode()).hexdigest()[:10], sw, count=1))

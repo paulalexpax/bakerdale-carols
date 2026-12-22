@@ -2,36 +2,146 @@ package in.bakerdale.carolsongs;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.ValueCallback;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.util.Collections;
 
-/** Shows the carol book, which is stored inside the app. Only outside links (WhatsApp) leave it. */
+/**
+ * Shows the carol book. The page always comes from the phone: the newest saved copy, or the one built into the app.
+ * A newer page is downloaded quietly and used the next time the app is opened or returned to.
+ */
 public class MainActivity extends Activity {
+    /** Never contacted: every request to this address is answered from the phone. */
+    private static final String HOME = "https://appassets.androidplatform.net/index.html";
+    private static final String HOST = "https://appassets.androidplatform.net/";
+    private static final String SITE = "https://paulalexpax.github.io/bakerdale-carols/index.html";
+
     private WebView web;
+    private SharedPreferences prefs;
+    private File saved;
+    private volatile byte[] page;
+    private volatile long shown;
+    private volatile boolean fromSaved;
+    private volatile boolean checking;
+    private long lastCheck;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        prefs = getSharedPreferences("page", MODE_PRIVATE);
+        saved = new File(getFilesDir(), "page.html");
+        choosePage();
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
+        web.getSettings().setAllowFileAccess(false);
         web.getSettings().setTextZoom(100);
-        web.setWebViewClient(new WebViewClient() {
-            @Override @SuppressWarnings("deprecation")
-            public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                if (url.startsWith("file:///android_asset/")) return false;
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                } catch (Exception e) {
-                    Toast.makeText(MainActivity.this, "This phone could not open that link.", Toast.LENGTH_LONG).show();
-                }
-                return true;
-            }
-        });
+        web.setWebViewClient(new Client());
         setContentView(web);
-        if (state == null || web.restoreState(state) == null) web.loadUrl("file:///android_asset/index.html");
+        if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
+    }
+
+    /** Picks the newest complete page on the phone. */
+    private void choosePage() {
+        byte[] own = null;
+        try { own = Page.readAll(getAssets().open("index.html")); } catch (Exception e) { /* always present */ }
+        long ownBuild = Page.build(own);
+        byte[] copy = Page.read(saved);
+        long copyBuild = Page.build(copy);
+        fromSaved = copyBuild > ownBuild && copyBuild != prefs.getLong("bad", 0);
+        page = fromSaved ? copy : own;
+        shown = fromSaved ? copyBuild : ownBuild;
+    }
+
+    private void useBuiltIn(long bad) {
+        prefs.edit().putLong("bad", bad).putLong("ready", 0).apply();
+        saved.delete();
+        choosePage();
+        web.reload();
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        long ready = prefs.getLong("ready", 0);
+        String url = web.getUrl();
+        boolean atList = url != null && (url.equals(HOME) || url.equals(HOME + "#"));
+        if (ready > shown && atList) {
+            choosePage();
+            web.reload();
+        }
+        check();
+    }
+
+    private void check() {
+        if (checking || System.currentTimeMillis() - lastCheck < 600000) return;
+        checking = true;
+        lastCheck = System.currentTimeMillis();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    String[] tag = { prefs.getString("tag", null) };
+                    byte[] b = Page.fetch(SITE, tag);
+                    long build = Page.build(b);
+                    if (build == 0) return;
+                    SharedPreferences.Editor e = prefs.edit().putString("tag", tag[0]);
+                    if (build > shown && build != prefs.getLong("bad", 0)) {
+                        if (!Page.save(saved, b)) return;
+                        e.putLong("ready", build);
+                    }
+                    e.apply();
+                } finally {
+                    checking = false;
+                }
+            }
+        }).start();
+    }
+
+    private final class Client extends WebViewClient {
+        @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            String url = r.getUrl().toString();
+            if (!url.startsWith(HOST)) return null;
+            boolean main = "/index.html".equals(r.getUrl().getPath());
+            WebResourceResponse a = new WebResourceResponse(main ? "text/html" : "text/plain", "utf-8",
+                new ByteArrayInputStream(main ? page : new byte[0]));
+            a.setResponseHeaders(Collections.singletonMap("Cache-Control", "no-store"));
+            if (!main) a.setStatusCodeAndReasonPhrase(404, "Not Found");
+            return a;
+        }
+
+        @Override @SuppressWarnings("deprecation")
+        public boolean shouldOverrideUrlLoading(WebView v, String url) {
+            if (url.startsWith(HOST)) return false;
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "This phone could not open that link.", Toast.LENGTH_LONG).show();
+            }
+            return true;
+        }
+
+        /** If a downloaded page does not show the songs, go back to the built-in one and never use that page again. */
+        @Override public void onPageFinished(WebView v, String url) {
+            if (!fromSaved || !url.startsWith(HOME)) return;
+            final long build = shown;
+            v.postDelayed(new Runnable() {
+                @Override public void run() {
+                    if (isFinishing() || isDestroyed() || !fromSaved || shown != build) return;
+                    web.evaluateJavascript("document.querySelectorAll('#list .go').length>=50||(typeof view==='string'&&view!=='')", new ValueCallback<String>() {
+                        @Override public void onReceiveValue(String ok) {
+                            if (!"true".equals(ok) && fromSaved && shown == build) useBuiltIn(build);
+                        }
+                    });
+                }
+            }, 3000);
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -41,5 +151,10 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+
+    @Override protected void onDestroy() {
+        web.destroy();
+        super.onDestroy();
     }
 }
