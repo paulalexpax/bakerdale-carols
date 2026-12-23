@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SZffJDBqTxDAZ9taLhah4qN4kB1KZH+hOzY48iUToJE=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-qf7Sn8uxKl5+vucmTfzC7fG/dy/vNXNUSc+9o8hHEAE='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JficmSgUROP6a6IX/k6z0togbtGGiRJgMboGKkFgvWM=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#034030">
-<meta name="app-build" content="202612240032">
+<meta name="app-build" content="202612240042">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#034030;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -84,11 +84,11 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 #noteAll{min-height:48px;padding:2px 6px 0;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 </style>
 <div class="wrap" id="note" hidden><section class="upd" aria-labelledby="noteH">
-  <h2 id="noteH">Update available: <span class="lv"></span></h2>
+  <h2 id="noteH">App update available: <span class="lv"></span></h2>
   <ul>
-    <li>New app icon with singers and drum</li>
-    <li>Top of the screen in the new green</li>
-    <li>About shows your installed version</li>
+    <li class="b4">New app icon with singers and drum</li>
+    <li class="b4">Top of the screen in the new green</li>
+    <li>Separate versions for app and content</li>
   </ul>
   <p class="say" id="noteSay" role="status"></p>
   <div class="ubtns"><a class="btn get" target="_blank" rel="noopener" href="#news">Update</a><button type="button" class="btn quiet" id="noteNo">Not now</button><button type="button" id="noteAll">All changes</button></div>
@@ -232,6 +232,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .ab{padding-block:24px 56px;font-size:17px;line-height:1.6}
 .ab p{margin:0 0 14px;max-width:56ch}
 .nw ul{margin:0;padding-left:22px}
+.nw h4{font-size:17px;margin:14px 0 2px}
 .sw{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700}
 .sw input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--accent)}
 #abNews{margin:0 0 18px}
@@ -245,11 +246,11 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
-  <p>Version 1.9.8<br>Song list of <span id="abV"></span><span id="abA" hidden><br>Installed Android app: <span id="abI"></span></span></p>
+  <p><span id="abA" hidden>App version: <b id="abI"></b><br></span>Content version: <b id="abV"></b></p>
   <button type="button" class="btn quiet" id="abNews">What's new</button>
   <div id="abC" hidden>
     <h3>What the app counts</h3>
-    <p>To see what is useful, the app counts the days it is opened, the songs and features used, its version, the phone model and the country. This goes through GoatCounter. Counts made without internet are sent later.</p>
+    <p>To see what is useful, the app counts the days it is opened, the songs and features used, the app and content versions, the phone model and the country. This goes through GoatCounter. Counts made without internet are sent later.</p>
     <p>No name, phone number or phone ID is sent, and nothing you type.</p>
     <label class="sw" for="abOn"><input type="checkbox" id="abOn"> Count how I use the app</label>
   </div>
@@ -278,30 +279,26 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <p class="say" id="newsSay" role="status"></p>
     <a class="btn get" target="_blank" rel="noopener" href="#news">Download</a>
   </section>
-  <h3>1.9.8</h3>
-  <ul><li>The app now counts which songs and features are used, without names. You can switch this off in About</li></ul>
-  <h3>1.9.7</h3>
-  <ul><li>Writers and composers named on more songs</li><li>About says who the app is for, and how song owners can contact us</li></ul>
-  <h3>1.9.6</h3>
-  <ul><li>New app icon with the carol singers and drum</li><li>The app tells you when a new Android version is ready</li><li>About shows which version you have installed</li><li>This list of changes</li></ul>
-  <h3>1.9.5</h3>
-  <ul><li>New logo, and a green that matches it</li></ul>
-  <h3>1.9.2</h3>
-  <ul><li>Send feedback from the menu</li></ul>
-  <h3>1.8 and 1.9</h3>
-  <ul><li>Songs and pages update by themselves</li><li>Safer updates</li></ul>
-  <h3>1.7</h3>
-  <ul><li>Request, share, dark mode and About are together in the menu</li></ul>
-  <h3>1.4</h3>
-  <ul><li>Swipe to the next or previous song</li></ul>
-  <h3>1.3</h3>
-  <ul><li>Songs sorted A to Z and numbered in that order</li></ul>
+  <h3>Android app</h3>
+  <h4>2.0</h4>
+  <ul><li>The app and the content now have separate versions</li></ul>
+  <h4>1.9.6</h4>
+  <ul><li>Tells you when a new Android app is ready</li></ul>
+  <h4>1.9.4 and 1.9.5</h4>
+  <ul><li>New app icon with the carol singers and drum</li><li>Top of the screen in the new green</li></ul>
+  <h4>1.8 to 1.9.1</h4>
+  <ul><li>Screens and songs update by themselves, safely</li></ul>
+  <h3>Content: screens and songs</h3>
+  <h4>2026.12.24</h4>
+  <ul><li>Writers and composers named on more songs</li><li>About says who the app is for, and how song owners can contact us</li><li>The app counts which songs and features are used, without names. You can switch this off in About</li><li>App version and content version shown separately</li></ul>
+  <h4>2026.12.23</h4>
+  <ul><li>New logo, and a green that matches it</li><li>Swipe to the next or previous song</li><li>Menu with request, share, dark screen, feedback and About</li><li>Songs sorted A to Z and numbered in that order</li></ul>
 </main>
 </div>
 
 <!-- Songs. "@@ number|letter|title" starts a song. "> " indents, ">> " is a right-aligned cue, a TAB splits off the repeat or cue, "%% " is a credit, ⟦ ⟧ marks a word still to be confirmed. -->
 <script type="text/plain" id="data">
-#v 2026122401
+#v 2026122402
 @@ 1|A|6|ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 പാപികൾക്കായ് ദൈവം പാരിടത്തിൽ
@@ -2242,6 +2239,10 @@ function readSongs(text){
   s.keys.unshift({c:'',m:mlNorm(s.t),r:fold(roman(s.t))})}
  return{v:+v[1],songs:out.sort((a,b)=>a.n-b.n)}}
 let book=readSongs($('data').textContent);
+/* Content version: the date of these screens and songs, 2026.12.24, then 2026.12.24.2 for a second release that day.
+   It comes from the "#v" line, which tools/release.py renews every time. The Android app has its own version. */
+const pageV=book.v,dots=v=>{const w=String(v);return `${w.slice(0,4)}.${w.slice(4,6)}.${w.slice(6,8)}`+(+w.slice(8)>1?'.'+ +w.slice(8):'')};
+const contentVersion=()=>dots(pageV)+(book.v>pageV?` (songs ${dots(book.v)})`:'');
 try{const c=readSongs(localStorage.getItem('carol.songs')||'');if(c&&c.v>book.v)book=c;else localStorage.removeItem('carol.songs')}catch(e){}
 let songs=book.songs;
 const by=id=>songs.find(s=>s.id===id),byNum=n=>songs.find(s=>s.n===n),no=id=>by(id).n; /* id never changes; the number does when songs are added */
@@ -2356,7 +2357,7 @@ function drawAsk(){
  link()}
 function message(){
  if(askKind==='say'){const t=$('sayText').value.trim(),n=$('sayName').value.trim();if(!t)return['Type your feedback first.','sayText'];
-  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.8, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
+  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(${location.hostname==='appassets.androidplatform.net'?'App '+(installed||'older than 1.9.6'):'Website'}, content ${contentVersion()})`]}
  if(askKind==='song'){const t=$('rqTitle').value.trim();if(!t)return['Type the song name or first line.','rqTitle'];
   const m=$('rqMore').value.trim(),n=$('rqName').value.trim();return[null,`*Bakerdale Carol: song request*\nSong: ${t}${m?`\nWords or link: ${m}`:''}${n?`\nFrom: ${n}`:''}`]}
  const s=by(cur),i=+$('fxLine').value,t=$('fxText').value.trim(),n=$('fxName').value.trim(),o=i>=0?linesOf(s)[i]:'';
@@ -2375,8 +2376,8 @@ $('share').href='https://wa.me/?text='+encodeURIComponent('Bakerdale Carol: Chri
 $('getApp').hidden=!(location.href.startsWith(SITE)&&/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode:standalone)').matches);
 $('mbtn').innerHTML=I.menu;$('askSong').innerHTML=I.plus+'Request a song';$('share').innerHTML=I.share+'Share the app';$('mSay').innerHTML=I.chat+'Send feedback';$('mAbout').innerHTML=I.info+'About';$('mUpd').innerHTML=I.down+'Update the app';
 /* The Android app adds "BakerdaleCarol/1.9.6" to its browser name. Apps before 1.9.6 add nothing, so nothing means old.
-   LATEST_APP is the newest Android app; pages and songs do not need it, they update by themselves. */
-const LATEST_APP='1.9.6',inApp=location.hostname==='appassets.androidplatform.net';
+   LATEST_APP is the newest Android app. Screens and songs are the content: they update by themselves and have their own version. */
+const LATEST_APP='2.0',inApp=location.hostname==='appassets.androidplatform.net';
 const installed=(/ BakerdaleCarol\/(\d+(?:\.\d+)*)$/.exec(navigator.userAgent)||[])[1]||'';
 const older=(a,b)=>{a=a.split('.');b=b.split('.');for(let i=0;i<Math.max(a.length,b.length);i++){const d=(+a[i]||0)-(+b[i]||0);if(d)return d<0}return false};
 const outdated=inApp&&older(installed||'0',LATEST_APP);
@@ -2384,6 +2385,7 @@ for(const e of document.querySelectorAll('.lv'))e.textContent=LATEST_APP;
 for(const e of document.querySelectorAll('.get')){e.href=SITE+'bakerdale-carol-'+LATEST_APP+'.apk';
  e.onclick=ev=>{const s=$(view==='news'?'newsSay':'noteSay');if(!navigator.onLine){ev.preventDefault();s.textContent='Connect to the internet to download the update.';return}
   $('newsSay').textContent='When the download finishes, open it and tap Update.';if(view!=='news')setTimeout(()=>go('news'),300)}}
+if(installed)for(const e of document.querySelectorAll('.b4'))e.hidden=true; /* 1.9.6 has these already */
 $('note').hidden=!outdated||get('skip-app','')===LATEST_APP;
 $('newsUpd').hidden=$('mUpd').hidden=!outdated;
 $('abA').hidden=!inApp;$('abI').textContent=installed||'older than 1.9.6';
@@ -2410,7 +2412,7 @@ function show(h){
  $('mnu').hidden=h!=='menu';$('mbtn').setAttribute('aria-expanded',h==='menu');
  const was=view;view=v;for(const i of['home','tonight','song','ask','about','news'])$(i).hidden=i!==v;
  if(v==='song'){cur=+m[1];drawSong();countSong();scrollTo(0,0)}
- else if(v==='about'){$('abN').textContent=songs.length;$('abC').hidden=!COUNTER;const w=String(book.v);$('abV').textContent=`${+w.slice(6,8)}/${w.slice(4,6)}/${w.slice(0,4)}`;scrollTo(0,0)}
+ else if(v==='about'){$('abN').textContent=songs.length;$('abC').hidden=!COUNTER;$('abV').textContent=contentVersion();scrollTo(0,0)}
  else if(v==='news')scrollTo(0,0);
  else if(v==='ask'){askKind=x?'fix':h==='feedback'?'say':'song';if(x)cur=+x[1];drawAsk();scrollTo(0,0)}
  else if(v==='tonight'){if(was!=='tonight')$('say').textContent='';drawTonight();scrollTo(0,0)}
@@ -2476,6 +2478,7 @@ function countOpen(){
  if(!get('counted-'+kind,0))count('first-open-'+kind,'First open',true);
  count('day/'+today(),'Phones that opened the app this day');
  count('version/'+(inApp?'android-'+(installed||'before-1.9.6'):kind),'App version',true);
+ count('content/'+dots(pageV),'Content version',true);
  count('device/'+phoneModel(),'Phone model',true);
  sendCounts()}
 /* a song counts after 8 seconds, so swiping past it does not */
@@ -2499,4 +2502,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:3046022100bc0c5c5cff7469254b6304eebd85aad4e1c0baa1aad9136c97ca64425414a782022100cad654d1d49d278129ab19e9590b78142444a2d15cec37865ede48a5ad5d42f8-->
+<!--sig:30450221008f6ca99e9b5421ea00938ee1c48d45dbc42060261df7efd6c846fcb80124e39b0220369274b2ef3b7c4f04ab88cffc988f4ef1a423e5cffe07006d5b799da3e7ba5b-->

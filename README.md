@@ -25,6 +25,13 @@ In `songs.txt`, `@@ number|letter|id|title` starts a song. For a new song write 
 
 To try the app on a computer, run `python3 -m http.server` here and open http://localhost:8000.
 
+## Two versions
+
+- **Content version**, such as `2026.12.24`: the screens and songs. `release.py` renews it from the date every time, and it reaches everyone by itself.
+- **App version**, such as `2.0`: the installed Android file, set by `versionName` in `android/AndroidManifest.xml`. It changes only when something in `android/` changes, and people must install the new file.
+
+About shows both.
+
 ## Security
 
 - The Android app accepts a new page only if it is signed with `update-key.pem`. `release.py` signs it when the file is in `android/key/`. Without it the website still updates, and song changes still reach the app, but changes to the page do not.
