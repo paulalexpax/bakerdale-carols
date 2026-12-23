@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r5c7PWj/L/qgEYDnyYbvJeVKGHwWH6tM8qZRXnEjrFo=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-NKITXmKQE8p/4bLDPPefQdE2QNqMoBSqVN0iUewHsrk='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SZffJDBqTxDAZ9taLhah4qN4kB1KZH+hOzY48iUToJE=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-qf7Sn8uxKl5+vucmTfzC7fG/dy/vNXNUSc+9o8hHEAE='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#034030">
-<meta name="app-build" content="202612240027">
+<meta name="app-build" content="202612240032">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#034030;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -232,6 +232,8 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .ab{padding-block:24px 56px;font-size:17px;line-height:1.6}
 .ab p{margin:0 0 14px;max-width:56ch}
 .nw ul{margin:0;padding-left:22px}
+.sw{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700}
+.sw input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--accent)}
 #abNews{margin:0 0 18px}
 .nw .upd{margin-top:0}
 .nw .upd h3{margin-top:0}
@@ -243,9 +245,14 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
-  <p>Version 1.9.7<br>Song list of <span id="abV"></span><span id="abA" hidden><br>Installed Android app: <span id="abI"></span></span></p>
+  <p>Version 1.9.8<br>Song list of <span id="abV"></span><span id="abA" hidden><br>Installed Android app: <span id="abI"></span></span></p>
   <button type="button" class="btn quiet" id="abNews">What's new</button>
-  <p id="abC" hidden>To know how many phones use it, the app sends one signal the first time it is opened, through GoatCounter. This shows the type of phone and the country, but not who you are or which songs you open.</p>
+  <div id="abC" hidden>
+    <h3>What the app counts</h3>
+    <p>To see what is useful, the app counts the days it is opened, the songs and features used, its version, the phone model and the country. This goes through GoatCounter. Counts made without internet are sent later.</p>
+    <p>No name, phone number or phone ID is sent, and nothing you type.</p>
+    <label class="sw" for="abOn"><input type="checkbox" id="abOn"> Count how I use the app</label>
+  </div>
   <h3>About the songs</h3>
   <p>This app was made for the convenience of the carol group of St. Andrew's CSI Church, Bakerdale, and is meant for its members. It is free and has no advertisements.</p>
   <p>The songs belong to their writers, composers and publishers. We have named them where we could. We do not intend to infringe anyone's copyright. If you own a song and do not want it here, or a credit is missing or wrong, please contact us and we will remove or correct it.</p>
@@ -271,6 +278,8 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <p class="say" id="newsSay" role="status"></p>
     <a class="btn get" target="_blank" rel="noopener" href="#news">Download</a>
   </section>
+  <h3>1.9.8</h3>
+  <ul><li>The app now counts which songs and features are used, without names. You can switch this off in About</li></ul>
   <h3>1.9.7</h3>
   <ul><li>Writers and composers named on more songs</li><li>About says who the app is for, and how song owners can contact us</li></ul>
   <h3>1.9.6</h3>
@@ -2275,7 +2284,7 @@ $('q').oninput=()=>{drawList();const y=document.querySelector('.find').offsetTop
 $('q').onkeydown=e=>{if(e.key==='Enter'){const b=$('list').querySelector('.go');if($('q').value.trim()&&b){$('q').blur();b.click()}}};
 $('clearq').onclick=()=>{$('q').value='';drawList();$('q').focus()};
 $('openTonight').onclick=()=>go('tonight');
-function toggle(n){list=list.includes(n)?list.filter(x=>x!==n):[...list,n];save()}
+function toggle(n){if(!list.includes(n))count('feature/tonight-board','Add to tonight\'s board');list=list.includes(n)?list.filter(x=>x!==n):[...list,n];save()}
 function save(){put('list',list);drawAdds();if(view==='tonight')drawTonight();if(view==='song')drawPin()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),g=e.target.closest('[data-n]');
  if(a)toggle(+a.dataset.add);else if(g){ctx=g.dataset.from||'all';go('song-'+g.dataset.n)}});
@@ -2332,7 +2341,7 @@ m.addEventListener('pointermove',e=>{if(!p||!e.isPrimary)return;const x=e.client
  place(has(x<0?1:-1)?x:x/4)});
 m.addEventListener('pointerup',e=>{if(!p||!e.isPrimary)return;const q=p,x=e.clientX-q.x,d=x<0?1:-1;p=null;if(!q.go)return;
  const quick=Math.abs(x)>35&&e.timeStamp-q.t<250;
- if(q.id===cur&&has(d)&&(quick||Math.abs(x)>innerWidth*.22)){step(d);place(d*innerWidth*.4);m.offsetWidth;place(0,180)}else place(0,150)});
+ if(q.id===cur&&has(d)&&(quick||Math.abs(x)>innerWidth*.22)){count('feature/swipe','Swipe between songs');step(d);place(d*innerWidth*.4);m.offsetWidth;place(0,180)}else place(0,150)});
 m.addEventListener('pointercancel',()=>{if(p&&p.go)place(0,150);p=null})}
 
 /* ---------- requests ---------- */
@@ -2347,7 +2356,7 @@ function drawAsk(){
  link()}
 function message(){
  if(askKind==='say'){const t=$('sayText').value.trim(),n=$('sayName').value.trim();if(!t)return['Type your feedback first.','sayText'];
-  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.7, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
+  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.8, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
  if(askKind==='song'){const t=$('rqTitle').value.trim();if(!t)return['Type the song name or first line.','rqTitle'];
   const m=$('rqMore').value.trim(),n=$('rqName').value.trim();return[null,`*Bakerdale Carol: song request*\nSong: ${t}${m?`\nWords or link: ${m}`:''}${n?`\nFrom: ${n}`:''}`]}
  const s=by(cur),i=+$('fxLine').value,t=$('fxText').value.trim(),n=$('fxName').value.trim(),o=i>=0?linesOf(s)[i]:'';
@@ -2400,7 +2409,7 @@ function show(h){
  if(view==='home'&&v!=='home')homeY=scrollY;
  $('mnu').hidden=h!=='menu';$('mbtn').setAttribute('aria-expanded',h==='menu');
  const was=view;view=v;for(const i of['home','tonight','song','ask','about','news'])$(i).hidden=i!==v;
- if(v==='song'){cur=+m[1];drawSong();scrollTo(0,0)}
+ if(v==='song'){cur=+m[1];drawSong();countSong();scrollTo(0,0)}
  else if(v==='about'){$('abN').textContent=songs.length;$('abC').hidden=!COUNTER;const w=String(book.v);$('abV').textContent=`${+w.slice(6,8)}/${w.slice(4,6)}/${w.slice(0,4)}`;scrollTo(0,0)}
  else if(v==='news')scrollTo(0,0);
  else if(v==='ask'){askKind=x?'fix':h==='feedback'?'say':'song';if(x)cur=+x[1];drawAsk();scrollTo(0,0)}
@@ -2432,18 +2441,57 @@ addEventListener('online',refresh);document.addEventListener('visibilitychange',
 
 /* ---------- counting ---------- */
 const COUNTER='bakerdale-carol'; /* GoatCounter site code. Empty switches counting off. */
-/* Sends one signal the first time the app is opened on a phone, and never again. No name, no id, no songs. */
-function countOnce(){
- const app=location.hostname==='appassets.androidplatform.net';
- if(!COUNTER||!navigator.onLine||!(app||location.href.startsWith(SITE)))return;
- const kind=app?'android-app':matchMedia('(display-mode:standalone)').matches||navigator.standalone?'home-screen':'website';
- put('test',1);if(get('test',0)!==1||get('counted-'+kind,0))return; /* a phone that cannot remember is not counted */
- const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>put('counted-'+kind,1);
- i.src=`https://${COUNTER}.goatcounter.com/count?p=first-open-${kind}&t=First%20open&e=true&rnd=${Math.random().toString(36).slice(2)}`}
+/* Counts what is used, never who uses it: no name, no phone id, nothing typed. Each thing counts once a day on a phone.
+   Counts wait on the phone until there is internet, then go one at a time (GoatCounter takes 4 a second).
+   Anyone can switch it off in About, which also deletes what is waiting. */
+const kind=inApp?'android-app':matchMedia('(display-mode:standalone)').matches||navigator.standalone?'home-screen':'website';
+const counting=()=>!!COUNTER&&(inApp||location.href.startsWith(SITE))&&!get('nocount',false);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const arr=v=>Array.isArray(v)?v:[];
+let sending=false,sendAgain=0;
+function count(path,title,ever){
+ if(!counting())return;
+ put('test',1);if(get('test',0)!==1)return; /* a phone that cannot remember is not counted */
+ const day=today(),was=get('counted-day',null),seen=ever?arr(get('counted-ever',[])):was&&was.d===day?arr(was.k):[];
+ if(seen.includes(path))return;
+ const wait=arr(get('to-count',[]));if(wait.length>=300)return;
+ seen.push(path);ever?put('counted-ever',seen):put('counted-day',{d:day,k:seen});
+ wait.push([path,title]);put('to-count',wait);clearTimeout(sendAgain);sendAgain=setTimeout(sendCounts,1500)}
+function sendCounts(){
+ if(sending||!navigator.onLine||!counting())return;
+ const next=arr(get('to-count',[]))[0];if(!next)return;
+ sending=true;let done=false;
+ const end=ok=>{if(done)return;done=true;clearTimeout(slow);sending=false;
+  if(ok)put('to-count',arr(get('to-count',[])).filter(x=>x[0]!==next[0]));
+  clearTimeout(sendAgain);sendAgain=setTimeout(sendCounts,ok?700:120000)};
+ const slow=setTimeout(()=>end(false),20000);
+ const small=Math.min(screen.width,screen.height),wide=small<600?small:screen.width,high=small<600?Math.max(screen.width,screen.height):screen.height;
+ const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>end(true);i.onerror=()=>end(false);
+ i.src=`https://${COUNTER}.goatcounter.com/count?p=${encodeURIComponent(next[0])}&t=${encodeURIComponent(next[1])}&e=true&s=${wide},${high},${devicePixelRatio||1}&rnd=${Math.random().toString(36).slice(2)}`}
+function phoneModel(){
+ const u=navigator.userAgent,m=/Android [\d.]+; ([^;)]+?)(?: Build\/[^;)]*)?[;)]/.exec(u),n=m?m[1].replace(/[^\w .+-]/g,'').trim().slice(0,40):'';
+ return n&&n!=='K'&&n!=='wv'?n:/Android/.test(u)?'Android, model not given':/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':'Computer or other'}
+function countOpen(){
+ if(document.hidden||!counting())return;
+ if(!get('counted-'+kind,0))count('first-open-'+kind,'First open',true);
+ count('day/'+today(),'Phones that opened the app this day');
+ count('version/'+(inApp?'android-'+(installed||'before-1.9.6'):kind),'App version',true);
+ count('device/'+phoneModel(),'Phone model',true);
+ sendCounts()}
+/* a song counts after 8 seconds, so swiping past it does not */
+let songTimer=0;
+function countSong(){clearTimeout(songTimer);const id=cur;songTimer=setTimeout(()=>{if(view==='song'&&cur===id&&!document.hidden&&by(id))count('song-id/'+id,by(id).t)},8000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(countOpen,1000);if(view==='song')countSong()}});
+addEventListener('online',()=>setTimeout(sendCounts,2000));
+$('q').addEventListener('input',()=>{if($('q').value.trim().length>1)count('feature/search','Search')});
+$('share').addEventListener('click',()=>count('feature/share','Share the app'));
+$('send').addEventListener('click',e=>{if(!e.defaultPrevented)count(...{song:['feature/request','Request a song'],fix:['feature/correction','Send a correction'],say:['feature/feedback','Send feedback']}[askKind])});
+$('abOn').checked=!get('nocount',false);
+$('abOn').onchange=()=>{put('nocount',!$('abOn').checked);if(!$('abOn').checked){put('to-count',[]);clearTimeout(sendAgain)}else countOpen()};
 
 /* ---------- start ---------- */
 let started=false;
-function start(d){if(started)return;started=true;$('q').value=d?.q||'';if(d?.nums)$('nums').value=d.nums;for(const i of['rqTitle','rqMore','rqName','fxName','sayText','sayName'])if(d?.[i])$(i).value=d[i];if(d?.ctx)ctx=d.ctx;drawTheme();drawList();show(location.hash.slice(1)||d?.h||'');if(d?.fix&&view==='ask'&&askKind==='fix'){$('fxLine').value=d.fix[0];$('fxText').value=d.fix[1];link()}refresh();setTimeout(countOnce,4000)}
+function start(d){if(started)return;started=true;$('q').value=d?.q||'';if(d?.nums)$('nums').value=d.nums;for(const i of['rqTitle','rqMore','rqName','fxName','sayText','sayName'])if(d?.[i])$(i).value=d[i];if(d?.ctx)ctx=d.ctx;drawTheme();drawList();show(location.hash.slice(1)||d?.h||'');if(d?.fix&&view==='ask'&&askKind==='fix'){$('fxLine').value=d.fix[0];$('fxText').value=d.fix[1];link()}refresh();setTimeout(countOpen,4000)}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({q:$('q').value,nums:$('nums').value,ctx,rqTitle:$('rqTitle').value,rqMore:$('rqMore').value,rqName:$('rqName').value,fxName:$('fxName').value,sayText:$('sayText').value,sayName:$('sayName').value,fix:[$('fxLine').value,$('fxText').value],h:view==='ask'?(askKind==='fix'?'fix-'+cur:askKind==='say'?'feedback':'request'):view==='song'?'song-'+cur:view==='tonight'||view==='about'||view==='news'?view:''}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
@@ -2451,4 +2499,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:3046022100a0f5e9b9d36cf062a761a63764bb97a8cbb22b826fbb0a5b8bcc7a8eb3414a2c022100dffe6648f3b7a039b034d61660bb850becb3d3a570c49d5ab041a62704381764-->
+<!--sig:3046022100bc0c5c5cff7469254b6304eebd85aad4e1c0baa1aad9136c97ca64425414a782022100cad654d1d49d278129ab19e9590b78142444a2d15cec37865ede48a5ad5d42f8-->
