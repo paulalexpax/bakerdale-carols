@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fVS1JXGALIpgQ6FHhJ2So4feOI7yWzk/r5+UNMmiHhg=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-jSeX+o8+o5uUQuiRuEcAyFacZ30fmHX5mXCh73oaKwE=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-UJWansGd+SWffc9BN7yF6s21G7qjI93RNn2q4hoQAfU=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-YqNNrq8H+FjIKDxFGFp+32SXzhEdrxVQgeHT7B3Ddtg='; font-src data:; img-src 'self' data:; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lSRJ8nPrglnyWTjpZsfsY6A32QzhEzlbqutaTEDhL8U=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-jSeX+o8+o5uUQuiRuEcAyFacZ30fmHX5mXCh73oaKwE=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-UJWansGd+SWffc9BN7yF6s21G7qjI93RNn2q4hoQAfU=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-YqNNrq8H+FjIKDxFGFp+32SXzhEdrxVQgeHT7B3Ddtg='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1d3d35">
-<meta name="app-build" content="202612231014">
+<meta name="app-build" content="202612231044">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#1d3d35;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -215,7 +215,8 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
-  <p>Version 1.9.2<br>Song list of <span id="abV"></span></p>
+  <p>Version 1.9.3<br>Song list of <span id="abV"></span></p>
+  <p id="abC" hidden>To know how many phones use it, the app sends one signal the first time it is opened, through GoatCounter. This shows the type of phone and the country, but not who you are or which songs you open.</p>
   <h3>Credits</h3>
   <p>App by Paul Alex, Bakerdale</p>
   <a href="https://github.com/paulalexpax/bakerdale-carols" target="_blank" rel="noopener">github.com/paulalexpax/bakerdale-carols</a>
@@ -2279,7 +2280,7 @@ function drawAsk(){
  link()}
 function message(){
  if(askKind==='say'){const t=$('sayText').value.trim(),n=$('sayName').value.trim();if(!t)return['Type your feedback first.','sayText'];
-  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.2, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
+  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.3, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
  if(askKind==='song'){const t=$('rqTitle').value.trim();if(!t)return['Type the song name or first line.','rqTitle'];
   const m=$('rqMore').value.trim(),n=$('rqName').value.trim();return[null,`*Bakerdale Carol: song request*\nSong: ${t}${m?`\nWords or link: ${m}`:''}${n?`\nFrom: ${n}`:''}`]}
  const s=by(cur),i=+$('fxLine').value,t=$('fxText').value.trim(),n=$('fxName').value.trim(),o=i>=0?linesOf(s)[i]:'';
@@ -2316,7 +2317,7 @@ function show(h){
  $('mnu').hidden=h!=='menu';$('mbtn').setAttribute('aria-expanded',h==='menu');
  const was=view;view=v;for(const i of['home','tonight','song','ask','about'])$(i).hidden=i!==v;
  if(v==='song'){cur=+m[1];drawSong();scrollTo(0,0)}
- else if(v==='about'){$('abN').textContent=songs.length;const w=String(book.v);$('abV').textContent=`${+w.slice(6,8)}/${w.slice(4,6)}/${w.slice(0,4)}`;scrollTo(0,0)}
+ else if(v==='about'){$('abN').textContent=songs.length;$('abC').hidden=!COUNTER;const w=String(book.v);$('abV').textContent=`${+w.slice(6,8)}/${w.slice(4,6)}/${w.slice(0,4)}`;scrollTo(0,0)}
  else if(v==='ask'){askKind=x?'fix':h==='feedback'?'say':'song';if(x)cur=+x[1];drawAsk();scrollTo(0,0)}
  else if(v==='tonight'){if(was!=='tonight')$('say').textContent='';drawTonight();scrollTo(0,0)}
  else if(was!=='home')scrollTo(0,homeY)}
@@ -2344,9 +2345,20 @@ async function refresh(){
   if(view==='song'){if(by(cur))drawSong();else go('',true)}else if(view==='tonight')drawTonight();scrollTo(0,y)}catch(e){checked=0}}
 addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 
+/* ---------- counting ---------- */
+const COUNTER='bakerdale-carol'; /* GoatCounter site code. Empty switches counting off. */
+/* Sends one signal the first time the app is opened on a phone, and never again. No name, no id, no songs. */
+function countOnce(){
+ const app=location.hostname==='appassets.androidplatform.net';
+ if(!COUNTER||!navigator.onLine||!(app||location.href.startsWith(SITE)))return;
+ const kind=app?'android-app':matchMedia('(display-mode:standalone)').matches||navigator.standalone?'home-screen':'website';
+ put('test',1);if(get('test',0)!==1||get('counted-'+kind,0))return; /* a phone that cannot remember is not counted */
+ const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>put('counted-'+kind,1);
+ i.src=`https://${COUNTER}.goatcounter.com/count?p=first-open-${kind}&t=First%20open&e=true&rnd=${Math.random().toString(36).slice(2)}`}
+
 /* ---------- start ---------- */
 let started=false;
-function start(d){if(started)return;started=true;$('q').value=d?.q||'';if(d?.nums)$('nums').value=d.nums;for(const i of['rqTitle','rqMore','rqName','fxName','sayText','sayName'])if(d?.[i])$(i).value=d[i];if(d?.ctx)ctx=d.ctx;drawTheme();drawList();show(location.hash.slice(1)||d?.h||'');if(d?.fix&&view==='ask'&&askKind==='fix'){$('fxLine').value=d.fix[0];$('fxText').value=d.fix[1];link()}refresh()}
+function start(d){if(started)return;started=true;$('q').value=d?.q||'';if(d?.nums)$('nums').value=d.nums;for(const i of['rqTitle','rqMore','rqName','fxName','sayText','sayName'])if(d?.[i])$(i).value=d[i];if(d?.ctx)ctx=d.ctx;drawTheme();drawList();show(location.hash.slice(1)||d?.h||'');if(d?.fix&&view==='ask'&&askKind==='fix'){$('fxLine').value=d.fix[0];$('fxText').value=d.fix[1];link()}refresh();setTimeout(countOnce,4000)}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({q:$('q').value,nums:$('nums').value,ctx,rqTitle:$('rqTitle').value,rqMore:$('rqMore').value,rqName:$('rqName').value,fxName:$('fxName').value,sayText:$('sayText').value,sayName:$('sayName').value,fix:[$('fxLine').value,$('fxText').value],h:view==='ask'?(askKind==='fix'?'fix-'+cur:askKind==='say'?'feedback':'request'):view==='song'?'song-'+cur:view==='tonight'||view==='about'?view:''}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
@@ -2354,4 +2366,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:3046022100cbe7e576810d96d5cd371ac4aac68607e74e2d0ee5a46450de2252cd948d5b9f0221008047920fa191546627790013b9530a9c8ad717522dc55e2b1fbe9d4f56aee8a6-->
+<!--sig:304402206dc9f168605cf0c1a1bcc4b6be3bcd099d1fbc26499f4eddab1e350a4715d23502204b0971feb6d7880e88b8bcf03e67198807cec9ac34bf2cb24bc7e2d1171074c7-->

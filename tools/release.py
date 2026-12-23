@@ -64,9 +64,12 @@ def finish(page):
     need(not re.search(r'<[^<>]*\s(style|on[a-z]+)\s*=', re.sub(r'<script\b.*?</script>', '', page, flags=re.S)), 'inline style or handler: use a class or script')
     def allow(parts):
         return ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() for x in parts)
-    policy = ("default-src 'none'; script-src %s; style-src %s; font-src data:; img-src 'self' data:; "
+    code = re.search(r"const COUNTER='([^']*)'", page)
+    need(code and re.fullmatch('[a-z0-9-]*', code.group(1)), 'bad counter code')
+    counter = ' https://%s.goatcounter.com/count' % code.group(1) if code.group(1) else ''
+    policy = ("default-src 'none'; script-src %s; style-src %s; font-src data:; img-src 'self' data:%s; "
               "connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; "
-              "base-uri 'none'; form-action 'none'; object-src 'none'" % (allow(runs), allow(looks)))
+              "base-uri 'none'; form-action 'none'; object-src 'none'" % (allow(runs), allow(looks), counter))
     page, k = re.subn(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*', lambda m: m.group(1) + policy, page)
     need(k == 1, 'security policy tag missing')
     if not os.path.exists(key_file()):
