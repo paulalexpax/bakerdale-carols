@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pq0Z5gRv7wEHoM2iUC2+e92fIvhamw5TD18TibXwby0=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-FoqoDr7YFPqfyUyq5z0OqEqvonBc+UdCxgViAZR5158='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r5c7PWj/L/qgEYDnyYbvJeVKGHwWH6tM8qZRXnEjrFo=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-NKITXmKQE8p/4bLDPPefQdE2QNqMoBSqVN0iUewHsrk='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#034030">
-<meta name="app-build" content="202612240004">
+<meta name="app-build" content="202612240027">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#034030;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -231,6 +232,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .ab{padding-block:24px 56px;font-size:17px;line-height:1.6}
 .ab p{margin:0 0 14px;max-width:56ch}
 .nw ul{margin:0;padding-left:22px}
+#abNews{margin:0 0 18px}
 .nw .upd{margin-top:0}
 .nw .upd h3{margin-top:0}
 .nw .upd .say{color:var(--ink);font-weight:700;font-size:16px}
@@ -241,9 +243,14 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
-  <p>Version 1.9.6<br>Song list of <span id="abV"></span><span id="abA" hidden><br>Installed Android app: <span id="abI"></span></span></p>
+  <p>Version 1.9.7<br>Song list of <span id="abV"></span><span id="abA" hidden><br>Installed Android app: <span id="abI"></span></span></p>
   <button type="button" class="btn quiet" id="abNews">What's new</button>
   <p id="abC" hidden>To know how many phones use it, the app sends one signal the first time it is opened, through GoatCounter. This shows the type of phone and the country, but not who you are or which songs you open.</p>
+  <h3>About the songs</h3>
+  <p>This app was made for the convenience of the carol group of St. Andrew's CSI Church, Bakerdale, and is meant for its members. It is free and has no advertisements.</p>
+  <p>The songs belong to their writers, composers and publishers. We have named them where we could. We do not intend to infringe anyone's copyright. If you own a song and do not want it here, or a credit is missing or wrong, please contact us and we will remove or correct it.</p>
+  <a id="mail" href="mailto:paul.alex.pax@gmail.com?subject=Bakerdale%20Carol%3A%20song%20copyright">paul.alex.pax@gmail.com</a>
+  <p class="say" id="mailSay" role="status"></p>
   <h3>Credits</h3>
   <p>App by Paul Alex, Bakerdale</p>
   <a href="https://github.com/paulalexpax/bakerdale-carols" target="_blank" rel="noopener">github.com/paulalexpax/bakerdale-carols</a>
@@ -264,6 +271,8 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <p class="say" id="newsSay" role="status"></p>
     <a class="btn get" target="_blank" rel="noopener" href="#news">Download</a>
   </section>
+  <h3>1.9.7</h3>
+  <ul><li>Writers and composers named on more songs</li><li>About says who the app is for, and how song owners can contact us</li></ul>
   <h3>1.9.6</h3>
   <ul><li>New app icon with the carol singers and drum</li><li>The app tells you when a new Android version is ready</li><li>About shows which version you have installed</li><li>This list of changes</li></ul>
   <h3>1.9.5</h3>
@@ -283,7 +292,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 
 <!-- Songs. "@@ number|letter|title" starts a song. "> " indents, ">> " is a right-aligned cue, a TAB splits off the repeat or cue, "%% " is a credit, ⟦ ⟧ marks a word still to be confirmed. -->
 <script type="text/plain" id="data">
-#v 2026122303
+#v 2026122401
 @@ 1|A|6|ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 പാപികൾക്കായ് ദൈവം പാരിടത്തിൽ
@@ -1158,6 +1167,7 @@ Gloria... Gloria... Gloria...
 കർത്താവേ കനിയൂ നീ യേശുനാഥാ
 ഹല്ലേലുയാ ഹല്ലേലുയാ	(2)
 >> (കാലിത്തൊഴുത്തിൽ......)
+%% Sayoojyam (1979) — ഗാനം: Yusufali Kechery · സംഗീതം: K. J. Joy
 
 @@ 40|K|34|കന്നിമറിയയിലിന്നു മഹേശൻ
 കന്നിമറിയയിലിന്നു മഹേശൻ
@@ -1501,6 +1511,7 @@ Gloria... Gloria... Gloria...
 നാഥാധി നാഥനായ് വാഴുമെന്നീശനായ്
 ഉണർവോടേകുന്നെൻ ഉൾതടം ഞാൻ	(2)
 >> (പൈതലാം..)
+%% സംഗീതം: Fr. Justin Panackal · പാടിയത്: K. S. Chithra
 
 @@ 57|P|49|പാലൊളി തൂകിയ പാതിരനേരത്ത് പാരീടെ പിറന്നോനെ
 പാലൊളി തൂകിയ പാതിരനേരത്ത് പാരീടെ പിറന്നോനെ
@@ -2186,6 +2197,7 @@ Happy (4) ക്രിസ്മസ്
 ദേവാദി ദേവന്റെ തിരുസന്നിധിയിൽ	(2)
 അവർ കാഴ്ചകൾ വച്ചു വണങ്ങി
 >> (യഹൂദിയായിലെ..)
+%% A. J. Joseph · Tharangini (1987)
 #end
 </script>
 <script>
@@ -2335,7 +2347,7 @@ function drawAsk(){
  link()}
 function message(){
  if(askKind==='say'){const t=$('sayText').value.trim(),n=$('sayName').value.trim();if(!t)return['Type your feedback first.','sayText'];
-  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.6, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
+  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.7, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
  if(askKind==='song'){const t=$('rqTitle').value.trim();if(!t)return['Type the song name or first line.','rqTitle'];
   const m=$('rqMore').value.trim(),n=$('rqName').value.trim();return[null,`*Bakerdale Carol: song request*\nSong: ${t}${m?`\nWords or link: ${m}`:''}${n?`\nFrom: ${n}`:''}`]}
  const s=by(cur),i=+$('fxLine').value,t=$('fxText').value.trim(),n=$('fxName').value.trim(),o=i>=0?linesOf(s)[i]:'';
@@ -2368,6 +2380,8 @@ $('newsUpd').hidden=$('mUpd').hidden=!outdated;
 $('abA').hidden=!inApp;$('abI').textContent=installed||'older than 1.9.6';
 $('noteNo').onclick=()=>{put('skip-app',LATEST_APP);$('note').hidden=true};
 $('noteAll').onclick=$('abNews').onclick=()=>go('news');$('mUpd').onclick=()=>go('news',true);
+/* the Android app opens web links only, so there the address is copied instead */
+$('mail').onclick=async e=>{if(!inApp)return;e.preventDefault();$('mailSay').textContent=await copyText($('mail').textContent)?'Email address copied. Paste it into your mail app.':'Please write to this address from your mail app.'};
 /* the open menu is a step in the history, so the phone's Back button closes it */
 function closeMenu(){if($('mnu').hidden)return;if(depth>0)history.back();else go('',true)}
 $('mbtn').onclick=()=>$('mnu').hidden?go('menu'):closeMenu();
@@ -2437,4 +2451,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:3044022059b90ac509f85f5df22a05078d9cc7d74d403adc3cc0e1972fbff895b1b0075302200e62346fe273092930a78216e4623e7453283a27b7a26f1ac4bc8993a2c67365-->
+<!--sig:3046022100a0f5e9b9d36cf062a761a63764bb97a8cbb22b826fbb0a5b8bcc7a8eb3414a2c022100dffe6648f3b7a039b034d61660bb850becb3d3a570c49d5ab041a62704381764-->
