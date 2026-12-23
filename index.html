@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JficmSgUROP6a6IX/k6z0togbtGGiRJgMboGKkFgvWM=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UHSXCbnHQEvAKDYtzmv/LupaoEiaYSN4bsPxqB061Hw=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#034030">
-<meta name="app-build" content="202612240042">
+<meta name="app-build" content="202612240255">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#034030;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -289,8 +289,10 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
   <h4>1.8 to 1.9.1</h4>
   <ul><li>Screens and songs update by themselves, safely</li></ul>
   <h3>Content: screens and songs</h3>
-  <h4>2026.12.24</h4>
-  <ul><li>Writers and composers named on more songs</li><li>About says who the app is for, and how song owners can contact us</li><li>The app counts which songs and features are used, without names. You can switch this off in About</li><li>App version and content version shown separately</li></ul>
+  <h4>2026.12.24.v2.0</h4>
+  <ul><li>App version and content version shown separately</li></ul>
+  <h4>2026.12.24.v1.0</h4>
+  <ul><li>Writers and composers named on more songs</li><li>About says who the app is for, and how song owners can contact us</li><li>The app counts which songs and features are used, without names. You can switch this off in About</li></ul>
   <h4>2026.12.23</h4>
   <ul><li>New logo, and a green that matches it</li><li>Swipe to the next or previous song</li><li>Menu with request, share, dark screen, feedback and About</li><li>Songs sorted A to Z and numbered in that order</li></ul>
 </main>
@@ -2239,9 +2241,9 @@ function readSongs(text){
   s.keys.unshift({c:'',m:mlNorm(s.t),r:fold(roman(s.t))})}
  return{v:+v[1],songs:out.sort((a,b)=>a.n-b.n)}}
 let book=readSongs($('data').textContent);
-/* Content version: the date of these screens and songs, 2026.12.24, then 2026.12.24.2 for a second release that day.
+/* Content version: the date of these screens and songs and the release that day: 2026.12.24.v1.0, then 2026.12.24.v2.0.
    It comes from the "#v" line, which tools/release.py renews every time. The Android app has its own version. */
-const pageV=book.v,dots=v=>{const w=String(v);return `${w.slice(0,4)}.${w.slice(4,6)}.${w.slice(6,8)}`+(+w.slice(8)>1?'.'+ +w.slice(8):'')};
+const pageV=book.v,dots=v=>{const w=String(v);return `${w.slice(0,4)}.${w.slice(4,6)}.${w.slice(6,8)}`+`.v${+w.slice(8)}.0`};
 const contentVersion=()=>dots(pageV)+(book.v>pageV?` (songs ${dots(book.v)})`:'');
 try{const c=readSongs(localStorage.getItem('carol.songs')||'');if(c&&c.v>book.v)book=c;else localStorage.removeItem('carol.songs')}catch(e){}
 let songs=book.songs;
@@ -2502,4 +2504,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:30450221008f6ca99e9b5421ea00938ee1c48d45dbc42060261df7efd6c846fcb80124e39b0220369274b2ef3b7c4f04ab88cffc988f4ef1a423e5cffe07006d5b799da3e7ba5b-->
+<!--sig:304402206a295cbd76cb675ef8036e43f65b51210895d73b9e06d2d32ffd5c2e8f605f6202200693097e3f7b3eea8cdbe03ba92793705ece86b529c2f5c839a2929f70ea4c24-->

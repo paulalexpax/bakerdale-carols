@@ -27,7 +27,7 @@ To try the app on a computer, run `python3 -m http.server` here and open http://
 
 ## Two versions
 
-- **Content version**, such as `2026.12.24`: the screens and songs. `release.py` renews it from the date every time, and it reaches everyone by itself.
+- **Content version**, such as `2026.12.24.v2.0` (the date, then the release that day): the screens and songs. `release.py` renews it from the date every time, and it reaches everyone by itself.
 - **App version**, such as `2.0`: the installed Android file, set by `versionName` in `android/AndroidManifest.xml`. It changes only when something in `android/` changes, and people must install the new file.
 
 About shows both.
