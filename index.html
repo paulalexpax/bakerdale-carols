@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PiYOAWjPuIyqehTwNReo04J/J76OXeiMxNofE+lv78k=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-jSeX+o8+o5uUQuiRuEcAyFacZ30fmHX5mXCh73oaKwE=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-UJWansGd+SWffc9BN7yF6s21G7qjI93RNn2q4hoQAfU=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-YqNNrq8H+FjIKDxFGFp+32SXzhEdrxVQgeHT7B3Ddtg='; font-src data:; img-src 'self' data:; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fVS1JXGALIpgQ6FHhJ2So4feOI7yWzk/r5+UNMmiHhg=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-jSeX+o8+o5uUQuiRuEcAyFacZ30fmHX5mXCh73oaKwE=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-UJWansGd+SWffc9BN7yF6s21G7qjI93RNn2q4hoQAfU=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-YqNNrq8H+FjIKDxFGFp+32SXzhEdrxVQgeHT7B3Ddtg='; font-src data:; img-src 'self' data:; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1d3d35">
-<meta name="app-build" content="202612230438">
+<meta name="app-build" content="202612231014">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#1d3d35;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -63,7 +63,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <svg viewBox="0 0 100 100" aria-hidden="true"><g id="star"></g></svg>
     <div><h1>Bakerdale Carol</h1><p>St. Andrew's CSI Church<br>Bakerdale, Chalamattom</p></div>
     <button class="theme" id="mbtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mnu"></button>
-    <div id="mnu" hidden><button type="button" id="askSong"></button><a id="share" target="_blank" rel="noopener" href="https://wa.me/"></a><button type="button" id="theme1"></button><button type="button" id="mAbout"></button></div>
+    <div id="mnu" hidden><button type="button" id="askSong"></button><a id="share" target="_blank" rel="noopener" href="https://wa.me/"></a><button type="button" id="theme1"></button><button type="button" id="mSay"></button><button type="button" id="mAbout"></button></div>
   </div>
   <div class="boardhead"><span>Tonight's board</span><button type="button" id="openTonight">Open list</button></div>
   <div class="boardrow" id="board"></div>
@@ -185,6 +185,11 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <label for="rqMore">Words or YouTube link <span>If you have them. For a long song, send a photo in the WhatsApp chat afterwards.</span><textarea id="rqMore" maxlength="600"></textarea></label>
     <label for="rqName">Your name<input id="rqName" type="text" maxlength="60" autocomplete="name"></label>
   </form>
+  <form class="ff" id="fSay">
+    <p>Tell us what you like, what is hard to use, or what is not working.</p>
+    <label for="sayText">Your feedback<textarea id="sayText" maxlength="800"></textarea></label>
+    <label for="sayName">Your name<input id="sayName" type="text" maxlength="60" autocomplete="name"></label>
+  </form>
   <form class="ff" id="fFix">
     <p id="fxSong"></p>
     <label for="fxLine">Which line is wrong?<select id="fxLine"></select></label>
@@ -210,7 +215,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 <main class="wrap ab">
   <p>Bakerdale Carol is the Christmas carol book of St. Andrew's CSI Church, Bakerdale, Chalamattom.</p>
   <p>It has <span id="abN"></span> songs and works without internet.</p>
-  <p>Version 1.9.1<br>Song list of <span id="abV"></span></p>
+  <p>Version 1.9.2<br>Song list of <span id="abV"></span></p>
   <h3>Credits</h3>
   <p>App by Paul Alex, Bakerdale</p>
   <a href="https://github.com/paulalexpax/bakerdale-carols" target="_blank" rel="noopener">github.com/paulalexpax/bakerdale-carols</a>
@@ -2127,7 +2132,7 @@ Happy (4) ക്രിസ്മസ്
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const I={menu:ic('<path d="M4 6h16M4 12h16M4 18h16"/>'),share:ic('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/>'),back:ic('<path d="M15 5l-7 7 7 7"/>'),next:ic('<path d="M9 5l7 7-7 7"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),tick:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:ic('<path d="M12 5v14M6 13l6 6 6-6"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),moon:ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>')};
+const I={menu:ic('<path d="M4 6h16M4 12h16M4 18h16"/>'),share:ic('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/>'),chat:ic('<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/>'),back:ic('<path d="M15 5l-7 7 7 7"/>'),next:ic('<path d="M9 5l7 7-7 7"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),tick:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:ic('<path d="M12 5v14M6 13l6 6 6-6"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),moon:ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>')};
 
 /* paper star lantern, two-tone facets */
 {let h='';const p=k=>{const r=k%2?20:48,a=Math.PI*k/5-Math.PI/2;return `${(50+r*Math.cos(a)).toFixed(1)},${(52+r*Math.sin(a)).toFixed(1)}`};
@@ -2267,12 +2272,14 @@ const REVIEW_PHONE=''; /* e.g. '919876543210'. Empty lets the sender choose the 
 let askKind='song',fixFor=0;
 const linesOf=s=>s.x.filter(l=>l.trim()&&!l.startsWith('%%')).map(l=>l.replace(/^>+ /,'').replace(/[⟦⟧]/g,'').split('\t').filter(p=>p.trim()&&!/^\d+\.$/.test(p.trim()))[0]||'').filter(Boolean);
 function drawAsk(){
- const song=askKind==='song';$('fSong').hidden=!song;$('fFix').hidden=song;$('askSay').textContent='';
- $('askH').textContent=song?'Request a song':'Send a correction';
- if(!song&&fixFor!==cur){fixFor=cur;const s=by(cur);$('fxSong').textContent=`Song ${s.n}: ${s.t}`;
+ const song=askKind==='song';$('fSong').hidden=!song;$('fFix').hidden=askKind!=='fix';$('fSay').hidden=askKind!=='say';$('askSay').textContent='';
+ $('askH').textContent=song?'Request a song':askKind==='say'?'Send feedback':'Send a correction';
+ if(askKind==='fix'&&fixFor!==cur){fixFor=cur;const s=by(cur);$('fxSong').textContent=`Song ${s.n}: ${s.t}`;
   $('fxLine').innerHTML='<option value="-1">Choose the line</option>'+linesOf(s).map((l,i)=>`<option value="${i}">${esc(l)}</option>`).join('')+'<option value="-2">Something else</option>';$('fxText').value=''}
  link()}
 function message(){
+ if(askKind==='say'){const t=$('sayText').value.trim(),n=$('sayName').value.trim();if(!t)return['Type your feedback first.','sayText'];
+  return[null,`*Bakerdale Carol: feedback*\n${t}${n?`\nFrom: ${n}`:''}\n(Version 1.9.2, ${location.hostname==='appassets.androidplatform.net'?'Android app':'website'})`]}
  if(askKind==='song'){const t=$('rqTitle').value.trim();if(!t)return['Type the song name or first line.','rqTitle'];
   const m=$('rqMore').value.trim(),n=$('rqName').value.trim();return[null,`*Bakerdale Carol: song request*\nSong: ${t}${m?`\nWords or link: ${m}`:''}${n?`\nFrom: ${n}`:''}`]}
  const s=by(cur),i=+$('fxLine').value,t=$('fxText').value.trim(),n=$('fxName').value.trim(),o=i>=0?linesOf(s)[i]:'';
@@ -2281,19 +2288,19 @@ function message(){
 function link(){const[e,m]=message();$('send').href=`https://wa.me/${REVIEW_PHONE}`+(e?'':`?text=${encodeURIComponent(m)}`)}
 $('fxLine').onchange=()=>{const i=+$('fxLine').value;$('fxText').value=i>=0?linesOf(by(cur))[i]:'';link()};
 $('ask').addEventListener('input',()=>{$('askSay').textContent='';link()});
-for(const f of['fSong','fFix'])$(f).onsubmit=e=>e.preventDefault();
+for(const f of['fSong','fFix','fSay'])$(f).onsubmit=e=>e.preventDefault();
 $('send').onclick=ev=>{link();const[e,id]=message();if(e){ev.preventDefault();$('askSay').textContent=e;$(id).focus();return}
- $('askSay').textContent=REVIEW_PHONE?'WhatsApp should open. Press send there to finish.':'WhatsApp should open. Choose who looks after the songs, then press send.'};
+ $('askSay').textContent=REVIEW_PHONE?'WhatsApp should open. Press send there to finish.':'WhatsApp should open. Choose who looks after the app, then press send.'};
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
 $('askCopy').onclick=async()=>{const[e,m]=message();if(e){$('askSay').textContent=e;$(m).focus();return}$('askSay').textContent=await copyText(m)?'Copied. Paste it into any chat.':'Could not copy. Use the WhatsApp button.'};
 const SITE='https://paulalexpax.github.io/bakerdale-carols/';
 $('share').href='https://wa.me/?text='+encodeURIComponent('Bakerdale Carol: Christmas songs of St. Andrew\'s CSI Church, Bakerdale\n'+SITE);
 $('getApp').hidden=!(location.href.startsWith(SITE)&&/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode:standalone)').matches);
-$('mbtn').innerHTML=I.menu;$('askSong').innerHTML=I.plus+'Request a song';$('share').innerHTML=I.share+'Share the app';$('mAbout').innerHTML=I.info+'About';
+$('mbtn').innerHTML=I.menu;$('askSong').innerHTML=I.plus+'Request a song';$('share').innerHTML=I.share+'Share the app';$('mSay').innerHTML=I.chat+'Send feedback';$('mAbout').innerHTML=I.info+'About';
 /* the open menu is a step in the history, so the phone's Back button closes it */
 function closeMenu(){if($('mnu').hidden)return;if(depth>0)history.back();else go('',true)}
 $('mbtn').onclick=()=>$('mnu').hidden?go('menu'):closeMenu();
-$('askSong').onclick=()=>go('request',true);$('mAbout').onclick=()=>go('about',true);$('share').addEventListener('click',()=>setTimeout(closeMenu,50));
+$('askSong').onclick=()=>go('request',true);$('mSay').onclick=()=>go('feedback',true);$('mAbout').onclick=()=>go('about',true);$('share').addEventListener('click',()=>setTimeout(closeMenu,50));
 document.addEventListener('click',e=>{if(!$('mnu').hidden&&!e.target.closest('#mnu,#mbtn')){e.preventDefault();e.stopPropagation();closeMenu()}},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-fix]'))go('fix-'+cur);if(e.target.closest('[data-ask]'))go('request')});
@@ -2304,13 +2311,13 @@ function go(h,rep){want=h;const n=depth+(rep?0:1);try{if(rep)history.replaceStat
 let shown='';
 function show(h){
  shown=h;
- const m=/^song-(\d+)$/.exec(h),x=/^fix-(\d+)$/.exec(h),v=m&&by(+m[1])?'song':h==='tonight'||h==='about'?h:h==='request'||x&&by(+x[1])?'ask':'home';
+ const m=/^song-(\d+)$/.exec(h),x=/^fix-(\d+)$/.exec(h),v=m&&by(+m[1])?'song':h==='tonight'||h==='about'?h:h==='request'||h==='feedback'||x&&by(+x[1])?'ask':'home';
  if(view==='home'&&v!=='home')homeY=scrollY;
  $('mnu').hidden=h!=='menu';$('mbtn').setAttribute('aria-expanded',h==='menu');
  const was=view;view=v;for(const i of['home','tonight','song','ask','about'])$(i).hidden=i!==v;
  if(v==='song'){cur=+m[1];drawSong();scrollTo(0,0)}
  else if(v==='about'){$('abN').textContent=songs.length;const w=String(book.v);$('abV').textContent=`${+w.slice(6,8)}/${w.slice(4,6)}/${w.slice(0,4)}`;scrollTo(0,0)}
- else if(v==='ask'){askKind=x?'fix':'song';if(x)cur=+x[1];drawAsk();scrollTo(0,0)}
+ else if(v==='ask'){askKind=x?'fix':h==='feedback'?'say':'song';if(x)cur=+x[1];drawAsk();scrollTo(0,0)}
  else if(v==='tonight'){if(was!=='tonight')$('say').textContent='';drawTonight();scrollTo(0,0)}
  else if(was!=='home')scrollTo(0,homeY)}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==shown)show(h);want=null});
@@ -2339,12 +2346,12 @@ addEventListener('online',refresh);document.addEventListener('visibilitychange',
 
 /* ---------- start ---------- */
 let started=false;
-function start(d){if(started)return;started=true;$('q').value=d?.q||'';if(d?.nums)$('nums').value=d.nums;for(const i of['rqTitle','rqMore','rqName','fxName'])if(d?.[i])$(i).value=d[i];if(d?.ctx)ctx=d.ctx;drawTheme();drawList();show(location.hash.slice(1)||d?.h||'');if(d?.fix&&view==='ask'&&askKind==='fix'){$('fxLine').value=d.fix[0];$('fxText').value=d.fix[1];link()}refresh()}
+function start(d){if(started)return;started=true;$('q').value=d?.q||'';if(d?.nums)$('nums').value=d.nums;for(const i of['rqTitle','rqMore','rqName','fxName','sayText','sayName'])if(d?.[i])$(i).value=d[i];if(d?.ctx)ctx=d.ctx;drawTheme();drawList();show(location.hash.slice(1)||d?.h||'');if(d?.fix&&view==='ask'&&askKind==='fix'){$('fxLine').value=d.fix[0];$('fxText').value=d.fix[1];link()}refresh()}
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,nums:$('nums').value,ctx,rqTitle:$('rqTitle').value,rqMore:$('rqMore').value,rqName:$('rqName').value,fxName:$('fxName').value,fix:[$('fxLine').value,$('fxText').value],h:view==='ask'?(askKind==='fix'?'fix-'+cur:'request'):view==='song'?'song-'+cur:view==='tonight'||view==='about'?view:''}));
+hot?.snapshot?.(()=>({q:$('q').value,nums:$('nums').value,ctx,rqTitle:$('rqTitle').value,rqMore:$('rqMore').value,rqName:$('rqName').value,fxName:$('fxName').value,sayText:$('sayText').value,sayName:$('sayName').value,fix:[$('fxLine').value,$('fxText').value],h:view==='ask'?(askKind==='fix'?'fix-'+cur:askKind==='say'?'feedback':'request'):view==='song'?'song-'+cur:view==='tonight'||view==='about'?view:''}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 </script>
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:30440220258ccd6ba98a75dc04088092cd9c082d1232a5a213b596d25c808c5b24609d6a0220381a4ff8234340f17248a2e3e39454d52e54e8fe8002ad53e6100784c02bcb63-->
+<!--sig:3046022100cbe7e576810d96d5cd371ac4aac68607e74e2d0ee5a46450de2252cd948d5b9f0221008047920fa191546627790013b9530a9c8ad717522dc55e2b1fbe9d4f56aee8a6-->
