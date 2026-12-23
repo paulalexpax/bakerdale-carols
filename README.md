@@ -13,7 +13,7 @@ Open it: https://paulalexpax.github.io/bakerdale-carols/
 | `sw.js`, `manifest.webmanifest`, icons | Let the website work offline and sit on the Home Screen. |
 | `tools/release.py` | Sorts the songs A to Z by sound, renumbers them and refreshes the built-in copy. |
 | `android/` | The Android app, which shows `index.html` from the phone and updates it from the website. |
-| `bakerdale-carol.apk` | The ready Android app. |
+| `bakerdale-carol.apk` | The ready Android app. `bakerdale-carol-<version>.apk` is the same file, for the update notice. |
 
 ## Change a song or the app
 
@@ -41,4 +41,4 @@ This is needed only when something in `android/` changes. On Ubuntu:
     sudo apt install default-jdk-headless aapt apksigner zipalign dalvik-exchange libandroid-23-java
     bash android/build.sh
 
-Raise `versionCode` in `android/AndroidManifest.xml` first. Put the signing key files (`carol.keystore` and `password.txt`) in `android/key/`. Without them the script makes a new key, and phones will refuse that app as an update to the one already installed. 
+Raise `versionCode` and `versionName` in `android/AndroidManifest.xml` first. When the new app is ready, save it as both `bakerdale-carol.apk` and `bakerdale-carol-<version>.apk`, set `LATEST_APP` in `index.html` to that version, and add its changes to the notice and to What's new. Older apps then show "Update available". Put the signing key files (`carol.keystore` and `password.txt`) in `android/key/`. Without them the script makes a new key, and phones will refuse that app as an update to the one already installed. 

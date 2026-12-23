@@ -49,6 +49,11 @@ public class MainActivity extends Activity {
         web.getSettings().setAllowContentAccess(false);
         web.getSettings().setGeolocationEnabled(false);
         web.getSettings().setTextZoom(100);
+        /* lets the page see which app is installed, so it can say when a newer one is ready */
+        try {
+            web.getSettings().setUserAgentString(web.getSettings().getUserAgentString()
+                    + " BakerdaleCarol/" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName);
+        } catch (Exception e) { /* the page then treats the app as an old one */ }
         web.setWebViewClient(new Client());
         setContentView(web);
         if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
