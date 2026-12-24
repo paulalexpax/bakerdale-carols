@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0nhlxQmtKlCxEYFr9UqVpaKnHNWyg21U4St7LWLoUQE=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eYJ51ZNtDuwJoz5B++MNNApimZXJgB6rmDN3WhwMTAI=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-JkyRTPET2czlBCWcioYH7PpgzZGBV5cC0P03BDf8VwM=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#034030">
-<meta name="app-build" content="202612241728">
+<meta name="app-build" content="202612242051">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#034030;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -80,9 +80,22 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 .upd .say:empty{display:none}
 .ubtns{display:flex;flex-wrap:wrap;gap:10px}
 .upd .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none}
-.upd .btn.get{color:var(--on-accent)}
+.upd .btn:is(.get,.fetch){color:var(--on-accent)}
+.qr{display:block;width:min(240px,100%);height:auto;border-radius:10px;margin:0 0 8px}
 #noteAll{min-height:48px;padding:2px 6px 0;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 </style>
+<div class="wrap" id="getNote" hidden><section class="upd" aria-labelledby="getH">
+  <h2 id="getH">Get the Bakerdale Carol app</h2>
+  <div id="getA">
+    <ol><li>Tap Download and wait for it to finish.</li><li>Open the finished download and tap Install.</li><li>If the phone asks, allow your browser to install apps.</li></ol>
+    <div class="ubtns"><a class="btn fetch" href="bakerdale-carol.apk">Download</a><button type="button" class="btn quiet getNo">Use it here</button></div>
+  </div>
+  <div id="getI" hidden>
+    <p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. It then works like an app, also without internet.</p>
+    <div class="ubtns"><button type="button" class="btn quiet getNo">Close</button></div>
+  </div>
+  <p id="getO" hidden>Open this page on your phone to get the app.</p>
+</section></div>
 <div class="wrap" id="note" hidden><section class="upd" aria-labelledby="noteH">
   <h2 id="noteH">App update available: <span class="lv"></span></h2>
   <ul>
@@ -249,6 +262,9 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
   <p>It has <span id="abN"></span> songs and works without internet.</p>
   <p><span id="abA" hidden>App version: <b id="abI"></b><br></span>Content version: <b id="abV"></b></p>
   <button type="button" class="btn quiet" id="abNews">What's new</button>
+  <h3>Get the app</h3>
+  <p>Let someone scan this with their phone camera. They need internet for the download.</p>
+  <svg class="qr" viewBox="0 0 41 41" role="img" aria-label="QR code that opens the page to get the Bakerdale Carol app" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h4v1h-4zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h3v1h-3zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM20 6h6v1h-6zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM15 7h1v1h-1zM19 7h1v1h-1zM24 7h2v1h-2zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h5v1h-5zM19 8h1v1h-1zM21 8h2v1h-2zM26 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h3v1h-3zM20 9h1v1h-1zM22 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h2v1h-2zM18 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM17 12h3v1h-3zM21 12h1v1h-1zM26 12h5v1h-5zM33 12h3v1h-3zM4 13h1v1h-1zM6 13h3v1h-3zM11 13h1v1h-1zM13 13h1v1h-1zM18 13h2v1h-2zM23 13h1v1h-1zM26 13h2v1h-2zM32 13h3v1h-3zM7 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM28 14h2v1h-2zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h2v1h-2zM18 15h1v1h-1zM23 15h2v1h-2zM26 15h1v1h-1zM29 15h1v1h-1zM31 15h6v1h-6zM5 16h2v1h-2zM9 16h3v1h-3zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h2v1h-2zM20 16h3v1h-3zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h4v1h-4zM35 16h1v1h-1zM4 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM17 17h2v1h-2zM20 17h1v1h-1zM27 17h1v1h-1zM30 17h2v1h-2zM33 17h4v1h-4zM4 18h5v1h-5zM10 18h1v1h-1zM14 18h1v1h-1zM17 18h2v1h-2zM25 18h2v1h-2zM28 18h4v1h-4zM33 18h3v1h-3zM4 19h1v1h-1zM6 19h1v1h-1zM12 19h1v1h-1zM18 19h2v1h-2zM22 19h1v1h-1zM27 19h3v1h-3zM31 19h1v1h-1zM33 19h2v1h-2zM36 19h1v1h-1zM4 20h2v1h-2zM7 20h4v1h-4zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h3v1h-3zM36 20h1v1h-1zM5 21h3v1h-3zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h8v1h-8zM25 21h3v1h-3zM29 21h2v1h-2zM33 21h2v1h-2zM36 21h1v1h-1zM5 22h2v1h-2zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h2v1h-2zM19 22h2v1h-2zM23 22h2v1h-2zM27 22h1v1h-1zM31 22h1v1h-1zM33 22h2v1h-2zM36 22h1v1h-1zM4 23h5v1h-5zM12 23h1v1h-1zM14 23h9v1h-9zM26 23h1v1h-1zM29 23h1v1h-1zM32 23h4v1h-4zM4 24h2v1h-2zM9 24h3v1h-3zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM23 24h2v1h-2zM29 24h1v1h-1zM31 24h3v1h-3zM4 25h1v1h-1zM6 25h3v1h-3zM15 25h1v1h-1zM18 25h1v1h-1zM20 25h4v1h-4zM25 25h3v1h-3zM31 25h2v1h-2zM34 25h1v1h-1zM4 26h1v1h-1zM7 26h2v1h-2zM10 26h2v1h-2zM14 26h1v1h-1zM17 26h4v1h-4zM22 26h1v1h-1zM24 26h2v1h-2zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h4v1h-4zM11 27h1v1h-1zM13 27h2v1h-2zM17 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM33 27h4v1h-4zM4 28h3v1h-3zM8 28h3v1h-3zM13 28h3v1h-3zM18 28h3v1h-3zM23 28h1v1h-1zM27 28h7v1h-7zM35 28h2v1h-2zM12 29h3v1h-3zM16 29h1v1h-1zM19 29h1v1h-1zM23 29h2v1h-2zM26 29h3v1h-3zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM15 30h2v1h-2zM19 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM17 31h1v1h-1zM19 31h2v1h-2zM24 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h3v1h-3zM17 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM23 33h2v1h-2zM27 33h3v1h-3zM31 33h6v1h-6zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM20 34h2v1h-2zM23 34h1v1h-1zM25 34h5v1h-5zM31 34h6v1h-6zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h1v1h-1zM16 35h1v1h-1zM18 35h3v1h-3zM23 35h2v1h-2zM31 35h4v1h-4zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h1v1h-1zM21 36h1v1h-1zM26 36h6v1h-6zM35 36h1v1h-1z"/></svg>
   <div id="abC" hidden>
     <h3>What the app counts</h3>
     <p>To see what is useful, the app counts the days it is opened, the songs and features used, the app and content versions, the phone model and the country. This goes through GoatCounter. Counts made without internet are sent later.</p>
@@ -289,6 +305,8 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
   <h4>1.8 to 1.9.1</h4>
   <ul><li>Screens and songs update by themselves, safely</li></ul>
   <h3>Content: screens and songs</h3>
+  <h4>2026.12.24.v5.0</h4>
+  <ul><li>QR code in About, so others can scan it and get the app</li></ul>
   <h4>2026.12.24.v4.0</h4>
   <ul><li>Song owners can contact us on WhatsApp from About</li></ul>
   <h4>2026.12.24.v3.0</h4>
@@ -304,7 +322,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 
 <!-- Songs. "@@ number|letter|title" starts a song. "> " indents, ">> " is a right-aligned cue, a TAB splits off the repeat or cue, "%% " is a credit, ⟦ ⟧ marks a word still to be confirmed. -->
 <script type="text/plain" id="data">
-#v 2026122404
+#v 2026122405
 @@ 1|A|6|ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 പാപികൾക്കായ് ദൈവം പാരിടത്തിൽ
@@ -2396,6 +2414,9 @@ if(installed)for(const e of document.querySelectorAll('.b4'))e.hidden=true; /* 1
 $('note').hidden=!outdated||get('skip-app','')===LATEST_APP;
 $('newsUpd').hidden=$('mUpd').hidden=!outdated;
 $('abA').hidden=!inApp;$('abI').textContent=installed||'older than 1.9.6';
+/* the QR code in About opens the website at #get, which offers the Android file or tells iPhone users what to do */
+{const u=navigator.userAgent,a=/Android/i.test(u),i=/iPhone|iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1;$('getA').hidden=!a;$('getI').hidden=!i;$('getO').hidden=a||i;
+ for(const e of document.querySelectorAll('.getNo'))e.onclick=()=>{$('getNote').hidden=true}}
 $('noteNo').onclick=()=>{put('skip-app',LATEST_APP);$('note').hidden=true};
 $('noteAll').onclick=$('abNews').onclick=()=>go('news');$('mUpd').onclick=()=>go('news',true);
 /* the open menu is a step in the history, so the phone's Back button closes it */
@@ -2411,6 +2432,7 @@ let want=null,depth=0;
 function go(h,rep){want=h;const n=depth+(rep?0:1);try{if(rep)history.replaceState({d:n},'','#'+h);else{if(h)location.hash=h;else history.pushState(null,'','#');history.replaceState({d:n},'')}}catch(e){}depth=n;show(h)}
 let shown='';
 function show(h){
+ if(h==='get')$('getNote').hidden=inApp||matchMedia('(display-mode:standalone)').matches;
  shown=h;
  const m=/^song-(\d+)$/.exec(h),x=/^fix-(\d+)$/.exec(h),v=m&&by(+m[1])?'song':h==='tonight'||h==='about'||h==='news'?h:h==='request'||h==='feedback'||x&&by(+x[1])?'ask':'home';
  if(view==='home'&&v!=='home')homeY=scrollY;
@@ -2507,4 +2529,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:30450220175a576ca1b0a371ec649f2de16d629c46c2ed8413e92f2d8500ba62f79dfe53022100e9ea866d1b574fdafb17ed5f541673881228ae55ce654fbc5a8b342e61629f47-->
+<!--sig:304402200258e5f60a2cc0d389c590e96dd8cb21955116a1ad6407c39a8a5d279416a7ac0220704e647cadec6e4d199593aeeac117b6f2a836312bb119dce0aa24f7f941cb0c-->
