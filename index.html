@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eYJ51ZNtDuwJoz5B++MNNApimZXJgB6rmDN3WhwMTAI=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-JkyRTPET2czlBCWcioYH7PpgzZGBV5cC0P03BDf8VwM=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pfniE4viNPhlv3kv6JlXv90cUdNyhcy1P/2Yk3c5Ovo=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-JkyRTPET2czlBCWcioYH7PpgzZGBV5cC0P03BDf8VwM=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#034030">
-<meta name="app-build" content="202612242107">
+<meta name="app-build" content="202612242109">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#034030;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -305,8 +305,10 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
   <h4>1.8 to 1.9.1</h4>
   <ul><li>Screens and songs update by themselves, safely</li></ul>
   <h3>Content: screens and songs</h3>
+  <h4>2026.12.24.v8.0</h4>
+  <ul><li>The screen stays on while the app is open</li></ul>
   <h4>2026.12.24.v7.0</h4>
-  <ul><li>Words of the five new hymns checked against the CSI hymn book</li></ul>
+  <ul><li>Words of the new hymns checked against published copies</li></ul>
   <h4>2026.12.24.v6.0</h4>
   <ul><li>Five church hymns added: 7, 46, 63, 74 and 89. Most song numbers have moved</li></ul>
   <h4>2026.12.24.v5.0</h4>
@@ -326,7 +328,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 
 <!-- Songs. "@@ number|letter|title" starts a song. "> " indents, ">> " is a right-aligned cue, a TAB splits off the repeat or cue, "%% " is a credit, ⟦ ⟧ marks a word still to be confirmed. -->
 <script type="text/plain" id="data">
-#v 2026122407
+#v 2026122408
 @@ 1|A|6|ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 പാപികൾക്കായ് ദൈവം പാരിടത്തിൽ
@@ -2649,6 +2651,13 @@ async function refresh(){
   if(view==='ask')return; /* never disturb someone typing; it loads next time */
   book=b;songs=b.songs;list=list.filter(by);drawLetters();const y=scrollY;drawList();
   if(view==='song'){if(by(cur))drawSong();else go('',true)}else if(view==='tonight')drawTonight();scrollTo(0,y)}catch(e){checked=0}}
+/* Keeps the screen on while the app is in front. The phone drops this when the app is hidden or the battery is very low,
+   so it is asked for again on return and on the next touch. */
+let awake=null,asking=false;
+async function keepAwake(){
+ if(document.hidden||asking||!navigator.wakeLock||awake&&!awake.released)return;
+ asking=true;try{awake=await navigator.wakeLock.request('screen')}catch(e){awake=null}asking=false}
+document.addEventListener('visibilitychange',keepAwake);document.addEventListener('click',keepAwake);keepAwake();
 addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 
 /* ---------- counting ---------- */
@@ -2712,4 +2721,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:3046022100c34b975dffae11b0cb71c1fc0a7b2f2035e0583f25c195bb0503c9a478840b280221009db5779833080cfbf0f5ec477fcb081e04d2c5a5d176bcbdff8e46744bf3c92a-->
+<!--sig:304502200a60b7da9ccbf768f4780c602ddd8fe56c48f2cd92eb02b8ef940bf1b9c82881022100f043ecdf7f2696f3dd3c82a1bd45e89cca84a5b9d574ff1750cfe04af50709b4-->
