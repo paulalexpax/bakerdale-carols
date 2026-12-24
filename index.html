@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Bakerdale Carol</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UHSXCbnHQEvAKDYtzmv/LupaoEiaYSN4bsPxqB061Hw=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AmjtAxqrQUdwSckUXOy9lb5MzKeR840ceTIRPz3/5WE=' 'sha256-qK+arAKpLzmyv54B9CpvRPOpOw18r2Q5epRJvIFwy0A='; style-src 'sha256-VUmCej/RrlpLAhUiyEUf/Vp/BSiE6ch4PSS6+QT6gFA=' 'sha256-MAFeMa3Jj8eSuG/hwmBggrPsP4/GKHPJRkpTb09GfiU=' 'sha256-HItyrlryEP/c4LIGHNv/iIQSiEXKhvDj5+msi/Fo/Zo=' 'sha256-kxleaxKFwjPvl4lbsJ9RPSvdA1dbv3huCQiyn/7yPyw=' 'sha256-pm1kozRxMhZCxdXcXrs8cAYQu8sE05sTd/D+HCpoMtY=' 'sha256-RKO/599uiS5LNjc6eAB9ig2uZhpkEm9dvBiLUCMO2/8=' 'sha256-7K5YCgvU9ZyC11dgxoVSwcuD3uqrEW6Zebd7sYGkBro=' 'sha256-GkXkPGEZXJmR02qCBqRbNKCYtFrbK2GgaFv4dMVLjH0=' 'sha256-mn3jH/HsMbcURAeCrIvM0/vgM4Nzhcu+beLlvZoAcG0='; font-src data:; img-src 'self' data: https://bakerdale-carol.goatcounter.com/count; connect-src https://paulalexpax.github.io/bakerdale-carols/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#034030">
-<meta name="app-build" content="202612240255">
+<meta name="app-build" content="202612241638">
 <style>
 /* Idea: a church hymn-number board. Numbers are the loud element; lyrics stay plain and large. */
 :root{--bg:#eef2ef;--sheet:#fbfcfa;--ink:#15241f;--soft:#52645d;--line:#cdd7d1;--accent:#a3182f;--on-accent:#fff;--board:#034030;--card:#f7efd8;--card-ink:#1b2b26;--board-ink:#d9e6df;--lamp:#f2b43c;--display:"Manjari","Nirmala UI",sans-serif;--body:"Noto Sans Malayalam","Nirmala UI",sans-serif;color-scheme:light}
@@ -220,6 +220,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
     <label for="fxName">Your name<input id="fxName" type="text" maxlength="60" autocomplete="name"></label>
   </form>
   <div class="ff fend">
+    <p>This goes to Paul Alex on WhatsApp.</p>
     <a class="btn send" id="send" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a>
     <p class="say" id="askSay" role="status"></p>
     <button type="button" class="copy" id="askCopy">Copy the message instead</button>
@@ -289,6 +290,8 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
   <h4>1.8 to 1.9.1</h4>
   <ul><li>Screens and songs update by themselves, safely</li></ul>
   <h3>Content: screens and songs</h3>
+  <h4>2026.12.24.v3.0</h4>
+  <ul><li>Song requests, corrections and feedback go straight to Paul Alex on WhatsApp</li></ul>
   <h4>2026.12.24.v2.0</h4>
   <ul><li>App version and content version shown separately</li></ul>
   <h4>2026.12.24.v1.0</h4>
@@ -300,7 +303,7 @@ h1{font:700 26px/1.15 var(--display);margin:0;color:var(--card)}
 
 <!-- Songs. "@@ number|letter|title" starts a song. "> " indents, ">> " is a right-aligned cue, a TAB splits off the repeat or cue, "%% " is a credit, ⟦ ⟧ marks a word still to be confirmed. -->
 <script type="text/plain" id="data">
-#v 2026122402
+#v 2026122403
 @@ 1|A|6|ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 ആഹാ സന്തോഷമേ ആഹാ സന്തോഷമേ
 പാപികൾക്കായ് ദൈവം പാരിടത്തിൽ
@@ -2348,7 +2351,7 @@ m.addEventListener('pointerup',e=>{if(!p||!e.isPrimary)return;const q=p,x=e.clie
 m.addEventListener('pointercancel',()=>{if(p&&p.go)place(0,150);p=null})}
 
 /* ---------- requests ---------- */
-const REVIEW_PHONE=''; /* e.g. '919876543210'. Empty lets the sender choose the chat. */
+const REVIEW_PHONE='918129165789'; /* e.g. '919876543210'. Empty lets the sender choose the chat. */
 let askKind='song',fixFor=0;
 const linesOf=s=>s.x.filter(l=>l.trim()&&!l.startsWith('%%')).map(l=>l.replace(/^>+ /,'').replace(/[⟦⟧]/g,'').split('\t').filter(p=>p.trim()&&!/^\d+\.$/.test(p.trim()))[0]||'').filter(Boolean);
 function drawAsk(){
@@ -2370,7 +2373,7 @@ $('fxLine').onchange=()=>{const i=+$('fxLine').value;$('fxText').value=i>=0?line
 $('ask').addEventListener('input',()=>{$('askSay').textContent='';link()});
 for(const f of['fSong','fFix','fSay'])$(f).onsubmit=e=>e.preventDefault();
 $('send').onclick=ev=>{link();const[e,id]=message();if(e){ev.preventDefault();$('askSay').textContent=e;$(id).focus();return}
- $('askSay').textContent=REVIEW_PHONE?'WhatsApp should open. Press send there to finish.':'WhatsApp should open. Choose who looks after the app, then press send.'};
+ $('askSay').textContent=REVIEW_PHONE?'WhatsApp should open with Paul Alex\'s chat. Press send there to finish.':'WhatsApp should open. Choose who looks after the app, then press send.'};
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
 $('askCopy').onclick=async()=>{const[e,m]=message();if(e){$('askSay').textContent=e;$(m).focus();return}$('askSay').textContent=await copyText(m)?'Copied. Paste it into any chat.':'Could not copy. Use the WhatsApp button.'};
 const SITE='https://paulalexpax.github.io/bakerdale-carols/';
@@ -2504,4 +2507,4 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 <script>if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
-<!--sig:304402206a295cbd76cb675ef8036e43f65b51210895d73b9e06d2d32ffd5c2e8f605f6202200693097e3f7b3eea8cdbe03ba92793705ece86b529c2f5c839a2929f70ea4c24-->
+<!--sig:30450220518f8c8256d44c736730ef30fc1362594192c140ef69e416f7f0efd57eb2a044022100d241b708faea29cf836e9154a10071a2f5d273bd1a3bc33b38f8dd2c921939fd-->
